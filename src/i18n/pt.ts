@@ -159,6 +159,8 @@ const dict: Record<string, string> = {
   "Empezad añadiendo a la familia más cercana.": "Comecem por adicionar a família mais próxima.",
   "Empezar": "Começar",
   "Empezar de nuevo": "Recomeçar",
+  "Crear mi cuenta gratis": "Criar a minha conta grátis",
+  "Gratis: Resumen y Checklist. El plan completo, 37€ una sola vez, solo si te convence.": "Grátis: Resumo e Checklist. O plano completo, 37€ uma só vez, só se te convencer.",
   "Empezar mi plan · 37€": "Começar o meu plano · 37€",
   "En el móvil y el ordenador": "No telemóvel e no computador",
   "Entrad y seguid donde lo dejasteis.": "Entrem e continuem onde ficaram.",
