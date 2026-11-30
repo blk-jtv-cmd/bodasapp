@@ -239,6 +239,7 @@ function Index() {
       </div>
 
       <MentalLoad />
+      <BudgetCalculator />
 
       {/* Features */}
       <section id="funciones" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-20">
@@ -271,7 +272,6 @@ function Index() {
         </div>
       </section>
 
-      <BudgetCalculator />
       <ChecklistDemo />
       <TimelineDemo />
       <SeatingDemo />
