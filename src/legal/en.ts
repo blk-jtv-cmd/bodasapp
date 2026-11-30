@@ -184,7 +184,7 @@ const docs: LegalDocs = {
         h: "2. What is included",
         p: [
           "{brand} is a web tool for planning your wedding: checklist, budget, venue comparison, guests and seating plan, menu, suppliers and the day's timeline, plus a downloadable Excel template.",
-          "Creating an account is free and includes the Overview and the Checklist. The other sections and the template are unlocked when you pay for the plan.",
+          "Creating an account is free and includes the Overview, the Checklist and the Timeline. The other sections and the template are unlocked when you pay for the plan.",
         ],
       },
       {

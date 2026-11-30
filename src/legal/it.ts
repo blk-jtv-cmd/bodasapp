@@ -184,7 +184,7 @@ const docs: LegalDocs = {
         h: "2. Cosa include",
         p: [
           "{brand} è uno strumento web per organizzare il matrimonio: checklist, budget, confronto location, invitati e piantina dei tavoli, menù, fornitori e programma della giornata, oltre a un modello Excel da scaricare.",
-          "La creazione dell'account è gratuita e include il Riepilogo e la Checklist. Le altre sezioni e il modello si sbloccano con il pagamento del piano.",
+          "La creazione dell'account è gratuita e include il Riepilogo, la Checklist e il Programma. Le altre sezioni e il modello si sbloccano con il pagamento del piano.",
         ],
       },
       {

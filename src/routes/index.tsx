@@ -125,7 +125,7 @@ function Index() {
                 to="/auth"
                 className={buttonVariants({ size: "lg" })}
               >
-                {withPrice(tr("Empezar mi plan · 37€"), pricing)}
+                {tr("Crear mi cuenta gratis")}
               </Link>
               <a
                 href="#pruebalo"
@@ -134,6 +134,12 @@ function Index() {
                 {tr("Ver cómo funciona")}
               </a>
             </div>
+            <p
+              className="mt-4 max-w-[44ch] text-pretty text-sm text-muted-foreground"
+              style={{ animation: "rise 700ms var(--ease-soft) both", animationDelay: "250ms" }}
+            >
+              {withPrice(tr("Gratis: Resumen, Checklist y Cronograma. El plan completo, 37€ una sola vez, solo si te convence."), pricing)}
+            </p>
             <Link
               to="/regalar"
               className="group mt-6 inline-flex max-w-full items-center gap-3 rounded-2xl bg-clay-soft py-2.5 pl-3 pr-4 text-sm ring-1 ring-clay/50 transition-colors hover:bg-clay/40"
@@ -324,7 +330,7 @@ function Index() {
               >
                 {tr("Crear mi plan ahora")}
               </Link>
-              <div className="mt-6 font-mono text-2xs uppercase tracking-[0.18em] text-background/50">
+              <div className="mt-4 text-sm font-medium text-background/85">
                 {tr("Pruébala gratis · paga solo si te convence")}
               </div>
               <Link

@@ -457,7 +457,7 @@ const FAQ: [string, string][] = [
   ["¿Es un pago único?", "Sí. Pagas 37 € una sola vez. No hay suscripciones ni cuotas mensuales."],
   [
     "¿Puedo probarla antes de pagar?",
-    "Sí. Al crear la cuenta tenéis gratis el Resumen y el Checklist. El resto se desbloquea al pagar.",
+    "Sí. Al crear la cuenta tenéis gratis el Resumen, el Checklist y el Cronograma. El resto se desbloquea al pagar.",
   ],
   [
     "¿Funciona en el móvil?",
