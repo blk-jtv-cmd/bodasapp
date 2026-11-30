@@ -63,7 +63,7 @@ function RedeemPage() {
         ) : gift.status === "valid" ? (
           <>
             <div className="text-center">
-              <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-clay-ink">{t("Tienes un regalo")}</p>
+              <p className="font-mono text-2xs uppercase tracking-[0.25em] text-clay-ink">{t("Tienes un regalo")}</p>
               <h1 className="mt-3 text-balance font-display text-4xl leading-tight sm:text-5xl">
                 {t("{from} os regala Tu Boda en Orden", { from: gift.from_name })}
               </h1>

@@ -90,7 +90,7 @@ function GiftReadyPage() {
         {state === "ready" && gift && (
           <>
             <div className="text-center">
-              <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-clay-ink">{t("¡Pago recibido!")}</p>
+              <p className="font-mono text-2xs uppercase tracking-[0.25em] text-clay-ink">{t("¡Pago recibido!")}</p>
               <h1 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">{t("Tu regalo está listo")}</h1>
               <p className="mx-auto mt-3 max-w-lg text-muted-foreground">
                 {t("Mándaselo a {name} como prefieras. Al abrir el enlace podrá activar el plan completo.", { name: gift.to_name })}

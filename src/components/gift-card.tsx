@@ -25,7 +25,7 @@ export function GiftCard({ gift }: { gift: Gift }) {
       <div className="relative mx-auto grid size-16 place-items-center rounded-full bg-background text-3xl ring-4 ring-clay">🎁</div>
 
       <div className="relative mt-6 rounded-2xl bg-panel/95 px-2 py-1">
-        <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-clay-ink">{t("Tarjeta regalo")}</p>
+        <p className="font-mono text-2xs uppercase tracking-[0.3em] text-clay-ink">{t("Tarjeta regalo")}</p>
         <p className="mt-2 font-brand text-4xl leading-none">{BRAND_NAME}</p>
         <p className="mt-6 font-display text-3xl leading-tight">{t("Para {name}", { name: gift.to_name })}</p>
         <p className="mt-1 text-sm text-muted-foreground">{t("De parte de {name}", { name: gift.from_name })}</p>

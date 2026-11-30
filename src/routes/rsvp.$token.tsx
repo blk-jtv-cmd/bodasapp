@@ -167,7 +167,7 @@ function RsvpPage() {
             {/* Cabecera de la boda */}
             <section className="relative overflow-hidden rounded-[2rem] bg-clay-soft/60 px-6 py-10 text-center ring-1 ring-clay/30 sm:px-10">
               <Heart className="mx-auto size-6 text-clay-ink" />
-              <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.3em] text-clay-ink">{t("¡Nos casamos!")}</p>
+              <p className="mt-4 font-mono text-2xs uppercase tracking-[0.3em] text-clay-ink">{t("¡Nos casamos!")}</p>
               {couple && <h1 className="mt-3 text-balance font-display text-4xl leading-tight sm:text-5xl">{couple}</h1>}
               <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
                 {info.wedding_date && (

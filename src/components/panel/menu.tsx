@@ -41,7 +41,7 @@ const RESTRICTION_STYLE: Record<string, string> = {
 };
 
 function Label({ children }: { children: React.ReactNode }) {
-  return <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">{children}</span>;
+  return <span className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">{children}</span>;
 }
 
 export function Menu({
@@ -234,7 +234,7 @@ function RestrictionChip({ r }: { r: MenuItem }) {
   const { t: tr } = useI18n();
   if (!r.restriction || r.restriction === "Estándar") return null;
   return (
-    <span className={`rounded-full px-2 py-0.5 text-[10px] font-medium ring-1 ${RESTRICTION_STYLE[r.restriction] ?? "bg-background ring-line"}`}>
+    <span className={`rounded-full px-2 py-0.5 text-2xs font-medium ring-1 ${RESTRICTION_STYLE[r.restriction] ?? "bg-background ring-line"}`}>
       {tr(r.restriction)}
     </span>
   );
@@ -263,7 +263,7 @@ function MenuCard({ r, currency, onEdit }: { r: MenuItem; currency: string; onEd
         className="flex flex-1 flex-col rounded-[1.3rem] border border-clay/50 px-6 pb-5 pt-6 text-center transition-colors hover:border-clay-ink"
       >
         <span className="flex items-center justify-center gap-2">
-          <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-clay-ink">{tr("Menú")}</span>
+          <span className="font-mono text-2xs uppercase tracking-[0.3em] text-clay-ink">{tr("Menú")}</span>
           <RestrictionChip r={r} />
         </span>
         <span className="mt-2 font-display text-2xl font-semibold leading-tight">{r.dish || tr("Menú sin nombre")}</span>
@@ -274,7 +274,7 @@ function MenuCard({ r, currency, onEdit }: { r: MenuItem; currency: string; onEd
           <span className="space-y-3">
             {groupCourses(courses).map((g) => (
               <span key={g.course} className="block">
-                <span className="block font-mono text-[9px] uppercase tracking-[0.25em] text-muted-foreground">{tr(g.course)}</span>
+                <span className="block font-mono text-2xs uppercase tracking-[0.25em] text-muted-foreground">{tr(g.course)}</span>
                 {g.dishes.map((dish, i) => (
                   <span key={i} className="mt-0.5 block font-display text-lg italic leading-snug">
                     {dish}
@@ -443,7 +443,7 @@ function EditSheet({
                     <button
                       type="button"
                       onClick={() => setCourses(courses.filter((_, j) => j !== i))}
-                      className="shrink-0 p-1 text-muted-foreground hover:text-destructive sm:order-last"
+                      className="-m-1.5 shrink-0 p-2.5 text-muted-foreground hover:text-destructive sm:order-last"
                       aria-label={tr("Quitar plato")}
                     >
                       <Trash2 className="size-4" />

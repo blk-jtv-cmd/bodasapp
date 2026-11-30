@@ -64,7 +64,7 @@ function LegalPage() {
           ← {t("Volver al inicio")}
         </Link>
         <h1 className="mt-6 font-display text-4xl font-semibold tracking-tight md:text-5xl">{content.title}</h1>
-        <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+        <p className="mt-3 font-mono text-2xs uppercase tracking-[0.18em] text-muted-foreground">
           {t("Última actualización: {date}", { date: updated })}
         </p>
 

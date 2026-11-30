@@ -260,7 +260,7 @@ export function Cronograma({
             💒
           </span>
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-clay-ink">{tr("El sí, quiero")}</p>
+            <p className="font-mono text-2xs uppercase tracking-[0.25em] text-clay-ink">{tr("El sí, quiero")}</p>
             <p className="font-display text-4xl font-semibold leading-none">
               {wedding.ceremony_time ? prettyTime(wedding.ceremony_time) : "—:—"}
             </p>
@@ -373,7 +373,7 @@ export function Cronograma({
                           <div className="pb-2">
                             {r.ceremony ? (
                               <div className="rounded-2xl bg-clay-soft p-4 ring-1 ring-clay sm:p-5">
-                                <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-clay-ink">{tr("El gran momento")}</p>
+                                <p className="font-mono text-2xs uppercase tracking-[0.25em] text-clay-ink">{tr("El gran momento")}</p>
                                 <p className="mt-1 flex items-center gap-2 font-display text-2xl font-semibold">
                                   <span aria-hidden>💒</span> {r.item ? r.title : tr("Ceremonia")}
                                 </p>
@@ -396,7 +396,7 @@ export function Cronograma({
                                 <span className="min-w-0 flex-1">
                                   <span className="block font-medium leading-snug">{r.title}</span>
                                   {r.owner && (
-                                    <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[11px] ring-1 ${ownerColor(r.owner)}`}>
+                                    <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-2xs ring-1 ${ownerColor(r.owner)}`}>
                                       {r.owner}
                                     </span>
                                   )}
@@ -404,7 +404,7 @@ export function Cronograma({
                               </button>
                             )}
                             {gap !== null && (
-                              <p className={`py-2 pl-1 font-mono text-[10px] ${tight ? "font-semibold text-orange-600" : "text-muted-foreground"}`}>
+                              <p className={`py-2 pl-1 font-mono text-2xs ${tight ? "font-semibold text-orange-600" : "text-muted-foreground"}`}>
                                 {tight ? "⚠ " : "↓ "}
                                 {duration(gap, tr)}
                                 {tight && ` · ${tr("muy justo")}`}
@@ -527,11 +527,11 @@ function MomentSheet({
 
         <div className="grid grid-cols-[7rem_1fr] gap-3">
           <label className="block">
-            <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">{tr("Hora")}</span>
+            <span className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">{tr("Hora")}</span>
             <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className={`${inputClass} mt-1`} />
           </label>
           <label className="block">
-            <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">{tr("Momento")}</span>
+            <span className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">{tr("Momento")}</span>
             <input autoFocus={!item} value={title} onChange={(e) => setTitle(e.target.value)} placeholder={tr("Qué pasa")} className={`${inputClass} mt-1`} />
           </label>
         </div>
@@ -546,7 +546,7 @@ function MomentSheet({
         )}
 
         <label className="mt-4 block">
-          <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">{tr("Responsable")}</span>
+          <span className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">{tr("Responsable")}</span>
           <input value={owner} onChange={(e) => setOwner(e.target.value)} placeholder={tr("Quién se encarga")} className={`${inputClass} mt-1`} list="tbo-owners" />
           <datalist id="tbo-owners">
             {owners.map((o) => (
