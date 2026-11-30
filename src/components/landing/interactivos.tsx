@@ -465,7 +465,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "¿Podemos usarla los dos novios?",
-    "Sí: la cuenta es de la pareja, así que podéis entrar los dos con el mismo email y contraseña y veréis los mismos datos.",
+    "Sí: la cuenta es de la pareja. Entráis los dos con ella, cada uno desde su móvil u ordenador, y veis siempre los mismos datos.",
   ],
   [
     "¿Qué es la plantilla en Excel?",

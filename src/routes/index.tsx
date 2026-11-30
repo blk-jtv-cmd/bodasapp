@@ -24,15 +24,16 @@ export const Route = createFileRoute("/")({
 
 // Solo lo que la app hace de verdad.
 const features = [
-  { num: "01", tag: "Checklist", title: "Checklist por etapas", text: "Desde 12 meses antes hasta el gran día, con responsable y notas en cada tarea." },
+  { num: "01", tag: "Checklist", title: "Checklist por etapas", text: "Desde 12 meses antes hasta el gran día, con responsable y notas en cada tarea.", free: true },
   { num: "02", tag: "Presupuesto", title: "Presupuesto claro", text: "Estimado, gasto real, pagado y pendiente por partidas, sin sorpresas." },
   { num: "03", tag: "Fincas", title: "Comparador de fincas", text: "Precio, capacidad, extras, pros y contras de cada lugar, uno al lado del otro." },
   { num: "04", tag: "Invitados", title: "Invitados y mesas", text: "Confirmaciones, acompañantes y un plano de mesas donde sentar a cada invitado." },
-  { num: "05", tag: "Menú", title: "Menú y catering", text: "Menús cerrados con sus platos, bebida y barra libre, con el total calculado." },
-  { num: "06", tag: "Proveedores", title: "Proveedores", text: "Contacto, precio, señal pagada, contrato y estado de cada proveedor." },
-  { num: "07", tag: "Cronograma", title: "El gran día, hora a hora", text: "Desde la peluquería hasta el primer baile, con quién se encarga de qué." },
-  { num: "08", tag: "Regalo", title: "Plantilla en Excel de regalo", text: "Al comprar el plan os regalamos nuestro planificador completo en hoja de cálculo.", gift: true },
+  { num: "05", tag: "Confirmaciones", title: "Confirmaciones online", text: "Cada invitado confirma desde un enlace, también por WhatsApp: asistencia, acompañantes y alergias van directos a vuestra lista." },
+  { num: "06", tag: "Menú", title: "Menú y catering", text: "Menús cerrados con sus platos, bebida y barra libre, con el total calculado." },
+  { num: "07", tag: "Proveedores", title: "Proveedores", text: "Contacto, precio, señal pagada, contrato y estado de cada proveedor." },
+  { num: "08", tag: "Cronograma", title: "El gran día, hora a hora", text: "Desde la peluquería hasta el primer baile, con quién se encarga de qué.", free: true },
   { num: "09", tag: "Móvil", title: "En el móvil y el ordenador", text: "Es una web: entráis desde cualquier dispositivo, sin instalar nada." },
+  { num: "10", tag: "Regalo", title: "Plantilla en Excel de regalo", text: "Al comprar el plan os regalamos nuestro planificador completo en hoja de cálculo.", gift: true },
 ];
 
 const included = [
@@ -115,7 +116,7 @@ function Index() {
               className="mt-6 max-w-[34ch] text-pretty text-lg text-muted-foreground"
               style={{ animation: "rise 700ms var(--ease-soft) both", animationDelay: "120ms" }}
             >
-              {tr("Un solo lugar donde los novios tienen la vista completa: checklist, presupuesto, invitados y proveedores. Sin fórmulas que pierden.")}
+              {tr("Todo el plan de vuestra boda en un solo sitio: checklist, presupuesto, invitados y proveedores. Para los dos, y también desde el móvil.")}
             </p>
             <div
               className="mt-8 flex flex-wrap items-center gap-4"
@@ -251,10 +252,17 @@ function Index() {
         </div>
         <div className="grid gap-px overflow-hidden rounded-2xl bg-line ring-1 ring-foreground/5 md:grid-cols-3">
           {features.map((f) => (
-            <div key={f.num} className={f.gift ? "relative bg-clay-soft p-7" : "bg-panel p-7"}>
+            <div key={f.num} className={f.gift ? "relative bg-clay-soft p-7 md:col-span-3" : "bg-panel p-7"}>
               {f.gift && <span className="absolute right-6 top-6 text-2xl" aria-hidden>🎁</span>}
-              <div className="mb-4 font-mono text-2xs uppercase tracking-[0.2em] text-clay-ink">
-                {f.num} — {tr(f.tag)}
+              <div className="mb-4 flex items-center gap-3 font-mono text-2xs uppercase tracking-[0.2em] text-clay-ink">
+                <span>
+                  {f.num} — {tr(f.tag)}
+                </span>
+                {"free" in f && f.free && (
+                  <span className="rounded-full bg-clay-soft px-2 py-0.5 tracking-[0.14em] text-foreground ring-1 ring-clay/50">
+                    {tr("Gratis")}
+                  </span>
+                )}
               </div>
               <h3 className="font-display text-2xl font-semibold">{tr(f.title)}</h3>
               <p className="mt-2 text-pretty text-sm text-muted-foreground">{tr(f.text)}</p>
