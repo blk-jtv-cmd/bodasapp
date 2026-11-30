@@ -189,7 +189,7 @@ function paymentUrl(userId: string, email: string | null) {
 }
 
 const inputClass =
-  "rounded-lg border border-line bg-background px-3 py-2 text-base outline-none focus:border-clay-ink sm:text-sm";
+  "rounded-lg border border-input bg-background px-3 py-2 text-base outline-none focus:border-clay-ink sm:text-sm";
 
 function money(n: number, currency: string = "EUR") {
   return formatMoney(n, currency);
@@ -2339,7 +2339,7 @@ function Proveedores({
                       const n = Number(e.target.value.replace(",", ".")) || 0;
                       if (n !== Number(v.deposit_paid)) await update(v.id, { deposit_paid: n });
                     }}
-                    className="rounded-md border border-line bg-background px-2 py-1 text-sm outline-none focus:border-clay-ink"
+                    className="rounded-md border border-input bg-background px-2 py-1 text-sm outline-none focus:border-clay-ink"
                   />
                 </label>
                 <div className="flex flex-col gap-1">

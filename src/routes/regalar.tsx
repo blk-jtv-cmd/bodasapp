@@ -26,7 +26,7 @@ export const Route = createFileRoute("/regalar")({
 });
 
 const inputCls =
-  "w-full rounded-xl border border-line bg-background px-4 py-3 text-base outline-none focus:border-clay-ink";
+  "w-full rounded-xl border border-input bg-background px-4 py-3 text-base outline-none focus:border-clay-ink";
 
 function GiftPage() {
   const { t, lang } = useI18n();

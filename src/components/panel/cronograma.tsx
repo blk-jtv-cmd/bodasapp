@@ -15,7 +15,7 @@ type Wedding = {
 };
 
 const inputClass =
-  "w-full rounded-lg border border-line bg-background px-3 py-2 text-base outline-none focus:border-clay-ink sm:text-sm";
+  "w-full rounded-lg border border-input bg-background px-3 py-2 text-base outline-none focus:border-clay-ink sm:text-sm";
 
 // ───────────────────────── Horas ─────────────────────────
 
@@ -279,7 +279,7 @@ export function Cronograma({
               setCeremonyLocal(e.target.value);
               void saveCeremonyTime(e.target.value || null);
             }}
-            className="w-32 rounded-lg border border-line bg-background px-3 py-2 text-base outline-none focus:border-clay-ink sm:text-sm"
+            className="w-32 rounded-lg border border-input bg-background px-3 py-2 text-base outline-none focus:border-clay-ink sm:text-sm"
             aria-label={tr("Hora de la ceremonia")}
           />
         </label>

@@ -105,7 +105,8 @@
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.24 0.02 55 / 0.12);
-  --input: oklch(0.24 0.02 55 / 0.12);
+  /* Borde de los campos de formulario: gris suave, se distingue sin endurecer el diseño (~2:1) */
+  --input: oklch(0.75 0.02 55);
   --ring: oklch(0.5 0.11 2);
   --line: oklch(0.24 0.02 55 / 0.12);
   /* Rosa pastel (como el corazón del logo): fondos, botones y gráficos */
