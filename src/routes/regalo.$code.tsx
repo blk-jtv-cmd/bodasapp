@@ -1,3 +1,6 @@
+import { PageSkeleton } from "@/components/ui/skeleton";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -59,7 +62,7 @@ function RedeemPage() {
 
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-10 sm:px-6 sm:py-14">
         {!gift ? (
-          <p className="py-24 text-center text-muted-foreground">{t("Cargando…")}</p>
+          <PageSkeleton label={t("Cargando…")} />
         ) : gift.status === "valid" ? (
           <>
             <div className="text-center">
@@ -77,7 +80,7 @@ function RedeemPage() {
             <div className="mt-8 text-center">
               <button
                 onClick={activate}
-                className="rounded-full bg-clay px-8 py-4 text-base font-medium hover:bg-clay-ink hover:text-background"
+                className={buttonVariants({ size: "lg" })}
               >
                 {t("Activar mi regalo")}
               </button>
@@ -101,7 +104,7 @@ function RedeemPage() {
                 ? t("Si fuiste tú, entra en tu cuenta: el plan completo ya está activo.")
                 : t("Revisa que el enlace o el código estén completos, o escríbenos y lo miramos.")}
             </p>
-            <Link to="/panel" className="mt-6 inline-block rounded-full bg-clay px-6 py-3 font-medium">
+            <Link to="/panel" className={cn(buttonVariants({ size: "lg" }), "mt-6")}>
               {t("Ir a mi panel")}
             </Link>
           </div>

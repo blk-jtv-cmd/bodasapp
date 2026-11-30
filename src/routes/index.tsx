@@ -1,3 +1,4 @@
+import { buttonVariants } from "@/components/ui/button";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { BrandLogo, BrandName, BRAND_NAME } from "@/components/brand";
@@ -87,7 +88,7 @@ function Index() {
           </nav>
           <Link
             to="/auth"
-            className="rounded-full bg-clay px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-clay-ink hover:text-background"
+            className={buttonVariants()}
           >
             {tr("Empezar")}
           </Link>
@@ -122,7 +123,7 @@ function Index() {
             >
               <Link
                 to="/auth"
-                className="inline-flex items-center gap-2 rounded-full bg-clay px-6 py-3 font-medium text-foreground transition-colors hover:bg-clay-ink hover:text-background"
+                className={buttonVariants({ size: "lg" })}
               >
                 {withPrice(tr("Empezar mi plan · 37€"), pricing)}
               </Link>

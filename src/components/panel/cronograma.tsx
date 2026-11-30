@@ -1,3 +1,6 @@
+import { confirmar } from "@/components/confirm-dialog";
+import { PanelModal, PanelModalTitle } from "./panel-modal";
+import { buttonVariants } from "@/components/ui/button";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -213,7 +216,7 @@ export function Cronograma({
 
   async function loadTypicalDay() {
     const base = ceremonyMin ?? 18 * 60;
-    if (items.length > 0 && !window.confirm(tr("Se añadirán los momentos de un día típico a los que ya tenéis. ¿Seguimos?"))) return;
+    if (items.length > 0 && !(await confirmar(tr("Se añadirán los momentos de un día típico a los que ya tenéis. ¿Seguimos?"), "Continuar"))) return;
     const existing = new Set(items.map((i) => norm(i.title)));
     const rowsToAdd = TYPICAL_DAY.filter((d) => !existing.has(norm(tr(d.title)))).map((d) => ({
       time_label: fromMinutes(base + d.offset),
@@ -247,7 +250,7 @@ export function Cronograma({
         </div>
         <button
           onClick={() => setSheet("new")}
-          className="inline-flex items-center gap-2 rounded-full bg-clay px-5 py-2 text-sm font-medium hover:bg-clay-ink hover:text-background"
+          className={buttonVariants()}
         >
           <Plus className="size-4" /> {tr("Añadir momento")}
         </button>
@@ -294,7 +297,7 @@ export function Cronograma({
           <div className="mt-6 flex flex-wrap justify-center gap-2">
             <button
               onClick={loadTypicalDay}
-              className="inline-flex items-center gap-2 rounded-full bg-clay px-5 py-2.5 text-sm font-medium hover:bg-clay-ink hover:text-background"
+              className={buttonVariants()}
             >
               <Wand2 className="size-4" /> {tr("Cargar un día típico")}
             </button>
@@ -425,7 +428,7 @@ export function Cronograma({
               <span className="text-muted-foreground">{tr("¿Os ayudamos? Cargad un día típico y ajustadlo.")}</span>
               <button
                 onClick={loadTypicalDay}
-                className="inline-flex items-center gap-2 rounded-full bg-clay px-4 py-2 text-xs font-medium hover:bg-clay-ink hover:text-background"
+                className={buttonVariants({ size: "sm" })}
               >
                 <Wand2 className="size-3.5" /> {tr("Cargar un día típico")}
               </button>
@@ -456,7 +459,7 @@ export function Cronograma({
             sheet === "new"
               ? undefined
               : async () => {
-                  if (!window.confirm(tr("¿Borrar {name}?", { name: sheet.title }))) return;
+                  if (!(await confirmar(tr("¿Borrar {name}?", { name: sheet.title })))) return;
                   const { error } = await supabase.from("timeline_items").delete().eq("id", sheet.id);
                   if (error) {
                     toast.error(tr("No se ha podido borrar"));
@@ -508,18 +511,15 @@ function MomentSheet({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-foreground/30 sm:items-center sm:p-6" onClick={onClose}>
+    <PanelModal onClose={onClose}>
       <form
         onSubmit={submit}
-        onClick={(e) => e.stopPropagation()}
-        className="max-h-[92vh] w-full max-w-md overflow-y-auto overflow-x-hidden rounded-t-3xl bg-background p-5 shadow-2xl sm:rounded-3xl sm:p-7"
-        role="dialog"
-        aria-modal="true"
+        className="pointer-events-auto max-h-[92vh] w-full max-w-md overflow-y-auto overflow-x-hidden rounded-t-3xl bg-background p-5 shadow-2xl sm:rounded-3xl sm:p-7"
       >
         <div className="mb-5 flex items-center justify-between gap-3">
-          <h3 className="flex items-center gap-2 font-display text-2xl">
+          <PanelModalTitle className="flex items-center gap-2 font-display text-2xl">
             <span aria-hidden>{iconFor(title)}</span> {item ? tr("Editar momento") : tr("Nuevo momento")}
-          </h3>
+          </PanelModalTitle>
           <button type="button" onClick={onClose} aria-label={tr("Cerrar")} className="grid size-9 place-items-center rounded-full ring-1 ring-line hover:ring-clay-ink">
             <X className="size-4" />
           </button>
@@ -563,11 +563,11 @@ function MomentSheet({
           ) : (
             <span />
           )}
-          <button disabled={busy || !title.trim()} className="rounded-full bg-clay px-6 py-2.5 text-sm font-medium hover:bg-clay-ink hover:text-background disabled:opacity-50">
+          <button disabled={busy || !title.trim()} className={buttonVariants()}>
             {item ? tr("Guardar") : tr("Añadir")}
           </button>
         </div>
       </form>
-    </div>
+    </PanelModal>
   );
 }

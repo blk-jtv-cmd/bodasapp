@@ -1,3 +1,5 @@
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -153,7 +155,7 @@ function GiftPage() {
 
           <button
             disabled={busy || !accepted || !fromName.trim() || !toName.trim()}
-            className="mt-6 w-full rounded-full bg-clay px-6 py-3.5 font-medium transition-colors enabled:hover:bg-clay-ink enabled:hover:text-background disabled:opacity-50"
+            className={cn(buttonVariants({ size: "lg" }), "mt-6 w-full")}
           >
             {busy ? t("Un momento…") : t("Regalar por {price} €", { price: pricing.price })}
           </button>

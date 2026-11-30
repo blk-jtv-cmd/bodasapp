@@ -1,3 +1,4 @@
+import { buttonVariants } from "@/components/ui/button";
 import { useRef, useState } from "react";
 import { locale, t as tr, useI18n } from "@/i18n";
 import { withPrice } from "@/lib/pricing";
@@ -415,7 +416,7 @@ export function SeatingDemo() {
               type="button"
               onClick={addTable}
               disabled={tables.length >= MAX_TABLES}
-              className="rounded-full bg-clay px-4 py-2 text-sm font-medium transition-colors hover:bg-clay-ink hover:text-background disabled:opacity-50"
+              className={buttonVariants()}
             >
               {tr("+ Añadir mesa")}
             </button>

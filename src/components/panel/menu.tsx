@@ -1,3 +1,7 @@
+import { CardListSkeleton } from "@/components/ui/skeleton";
+import { confirmar } from "@/components/confirm-dialog";
+import { PanelModal, PanelModalTitle } from "./panel-modal";
+import { buttonVariants } from "@/components/ui/button";
 import { useMemo, useState } from "react";
 import { Pencil, Plus, Trash2, X } from "lucide-react";
 import { currencySymbol, formatMoney } from "@/lib/currency";
@@ -111,7 +115,7 @@ export function Menu({
         </p>
       </div>
 
-      {loading ? null : rows.length === 0 ? (
+      {loading ? <CardListSkeleton label={tr("Cargando…")} /> : rows.length === 0 ? (
         <div className="rounded-3xl bg-panel px-6 py-12 text-center ring-1 ring-foreground/5">
           <p className="text-4xl" aria-hidden>
             🍽️
@@ -131,7 +135,7 @@ export function Menu({
                 key={s.label}
                 type="button"
                 onClick={() => create(s.m, { dish: tr(s.label), restriction: s.restriction ?? "Estándar" })}
-                className="inline-flex items-center gap-1.5 rounded-full bg-clay px-4 py-2 text-sm font-medium hover:bg-clay-ink hover:text-background"
+                className={buttonVariants()}
               >
                 <Plus className="size-3.5" /> {MOMENT_ICON[s.m]} {tr(s.label)}
               </button>
@@ -203,8 +207,8 @@ export function Menu({
           r={editingRow}
           currency={currency}
           onPatch={(values) => patch(editingRow.id, values)}
-          onDelete={() => {
-            if (window.confirm(editingRow.dish ? tr("¿Borrar {name}?", { name: editingRow.dish }) : tr("¿Borrar esta línea?"))) {
+          onDelete={async () => {
+            if ((await confirmar(editingRow.dish ? tr("¿Borrar {name}?", { name: editingRow.dish }) : tr("¿Borrar esta línea?")))) {
               remove(editingRow.id);
               setEditing(null);
             }
@@ -346,17 +350,14 @@ function EditSheet({
   const line = Number(r.price_per_person) * Number(r.people);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-foreground/30 sm:items-center sm:p-6" onClick={onClose}>
+    <PanelModal onClose={onClose}>
       <div
-        className="max-h-[92vh] w-full max-w-xl overflow-y-auto overflow-x-hidden rounded-t-3xl bg-background p-5 shadow-2xl sm:rounded-3xl sm:p-7"
-        onClick={(e) => e.stopPropagation()}
-        role="dialog"
-        aria-modal="true"
+        className="pointer-events-auto max-h-[92vh] w-full max-w-xl overflow-y-auto overflow-x-hidden rounded-t-3xl bg-background p-5 shadow-2xl sm:rounded-3xl sm:p-7"
       >
         <div className="mb-5 flex items-center justify-between gap-3">
-          <h3 className="flex items-center gap-2 font-display text-2xl">
+          <PanelModalTitle className="flex items-center gap-2 font-display text-2xl">
             <span aria-hidden>{MOMENT_ICON[r.moment] ?? "✨"}</span> {tr(r.moment)}
-          </h3>
+          </PanelModalTitle>
           <button onClick={onClose} aria-label={tr("Cerrar")} className="grid size-9 place-items-center rounded-full ring-1 ring-line hover:ring-clay-ink">
             <X className="size-4" />
           </button>
@@ -506,12 +507,12 @@ function EditSheet({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full bg-clay px-6 py-2.5 text-sm font-medium hover:bg-clay-ink hover:text-background"
+            className={buttonVariants()}
           >
             {tr("Hecho")}
           </button>
         </div>
       </div>
-    </div>
+    </PanelModal>
   );
 }
