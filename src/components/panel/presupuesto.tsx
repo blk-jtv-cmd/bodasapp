@@ -54,7 +54,7 @@ function euro(n: number, currency: string = "EUR") {
 function Stat({ label, value, tone }: { label: string; value: string; tone?: "good" | "bad" }) {
   return (
     <div className="rounded-2xl bg-panel p-4 ring-1 ring-foreground/5 sm:p-6">
-      <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+      <div className="font-mono text-2xs uppercase tracking-[0.18em] text-muted-foreground">
         {label}
       </div>
       <div
@@ -272,7 +272,7 @@ export function Presupuesto({
 
       <div className="mb-3 grid grid-cols-2 gap-3 sm:mb-4 sm:grid-cols-3 sm:gap-4">
         <div className="col-span-2 rounded-2xl bg-panel p-4 ring-1 ring-foreground/5 sm:col-span-1 sm:p-6">
-          <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+          <div className="font-mono text-2xs uppercase tracking-[0.18em] text-muted-foreground">
             {tr("Total disponible")}
           </div>
           <div className="mt-2 flex items-baseline gap-1">
@@ -337,7 +337,7 @@ export function Presupuesto({
               </PieChart>
             </ResponsiveContainer>
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+              <span className="font-mono text-2xs uppercase tracking-[0.18em] text-muted-foreground">
                 {tr("Gasto real")}
               </span>
               <span className="font-display text-2xl font-semibold">{euro(totals.actual, cur)}</span>
@@ -507,7 +507,7 @@ export function Presupuesto({
                     ▸
                   </span>
                   <span className="font-display text-xl font-semibold">{catLabel(cat.name, tr)}</span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+                  <span className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">
                     {cat.rows.length === 1 ? tr("1 partida") : tr("{n} partidas", { n: cat.rows.length })}
                   </span>
                 </button>
@@ -563,7 +563,7 @@ export function Presupuesto({
                             ] as const
                           ).map(([label, key]) => (
                             <label key={key} className="flex flex-col">
-                              <span className="px-2 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">
+                              <span className="px-2 font-mono text-2xs uppercase tracking-[0.12em] text-muted-foreground">
                                 {tr(label)}
                               </span>
                               <AmountCell value={Number(x[key])} onSave={(n) => updateRow(x.id, { [key]: n } as Parameters<typeof updateRow>[1])} />
@@ -608,7 +608,7 @@ export function Presupuesto({
                 {/* Ordenador y tablet: tabla */}
                 <div className="hidden overflow-x-auto border-t border-line bg-background sm:block">
                   <table className="w-full min-w-[820px] text-sm">
-                    <thead className="bg-panel text-left font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+                    <thead className="bg-panel text-left font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">
                       <tr>
                         <th className="px-4 py-3">{tr("Concepto")}</th>
                         <th className="px-4 py-3">{tr("Categoría")}</th>

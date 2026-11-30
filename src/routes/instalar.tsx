@@ -100,7 +100,7 @@ function InstallPage() {
       </header>
 
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-10 sm:px-6 sm:py-16">
-        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-clay-ink">{tr("La app en vuestro móvil")}</p>
+        <p className="font-mono text-2xs uppercase tracking-[0.25em] text-clay-ink">{tr("La app en vuestro móvil")}</p>
         <h1 className="mt-3 max-w-xl text-balance font-display text-4xl leading-tight sm:text-5xl">
           {tr("Vuestra boda, a un toque de distancia")}
         </h1>
@@ -165,7 +165,7 @@ function InstallPage() {
                 {tr("Instalar ahora")}
               </button>
             )}
-            <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+            <p className="mb-4 font-mono text-2xs uppercase tracking-[0.2em] text-muted-foreground">
               {device === "ios" ? tr("En iPhone, desde Safari") : tr("En Android, desde Chrome")}
             </p>
             <ol className="grid gap-3 sm:grid-cols-3">

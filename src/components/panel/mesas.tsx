@@ -100,7 +100,7 @@ function MesasGuide() {
                 className="relative rounded-xl bg-background p-4 ring-1 ring-foreground/5"
               >
                 <div className="mb-2 flex items-center gap-2">
-                  <span className="flex size-7 items-center justify-center rounded-full bg-clay-soft font-mono text-[10px] font-semibold text-clay-ink">
+                  <span className="flex size-7 items-center justify-center rounded-full bg-clay-soft font-mono text-2xs font-semibold text-clay-ink">
                     {i + 1}
                   </span>
                   <step.icon className="size-4 text-muted-foreground" />
@@ -284,7 +284,7 @@ function TableView({
           <span
             key={`c${i}`}
             className={`pointer-events-none absolute size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 shadow-sm ${
-              i < seatCount ? "border-clay-ink bg-clay" : "border-clay/50 bg-white"
+              i < seatCount ? "border-clay-ink bg-clay" : "border-clay/50 bg-panel"
             }`}
             style={{ left: tableW / 2 + pt.x, top: tableH / 2 + pt.y }}
           />
@@ -298,19 +298,19 @@ function TableView({
             isDragOver
               ? "border-clay-ink bg-clay-soft"
               : isSelected
-                ? "border-clay-ink bg-white ring-4 ring-clay/30"
-                : "border-clay/70 bg-white hover:border-clay-ink"
+                ? "border-clay-ink bg-panel ring-4 ring-clay/30"
+                : "border-clay/70 bg-panel hover:border-clay-ink"
           }`}
         >
           {isHead && (
-            <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-clay-ink">{tr("Presidencial")}</span>
+            <span className="font-mono text-2xs uppercase tracking-[0.2em] text-clay-ink">{tr("Presidencial")}</span>
           )}
           <span className="max-w-full truncate font-display text-base font-semibold leading-tight">{table.name}</span>
-          <span className="font-mono text-[10px] text-muted-foreground">
+          <span className="font-mono text-2xs text-muted-foreground">
             {seatCount}/{table.capacity}
           </span>
           {isFull && (
-            <span className="mt-0.5 font-mono text-[9px] uppercase text-clay-ink">{tr("Llena")}</span>
+            <span className="mt-0.5 font-mono text-2xs uppercase text-clay-ink">{tr("Llena")}</span>
           )}
         </div>
 
@@ -332,8 +332,8 @@ function TableView({
                 e.stopPropagation();
                 onGuestTap(g.id);
               }}
-              className={`absolute z-10 max-w-[84px] -translate-x-1/2 -translate-y-1/2 cursor-grab truncate rounded-full px-2 py-0.5 text-center text-[10px] font-medium shadow-sm transition-colors active:cursor-grabbing ${
-                picked ? "bg-clay-ink text-background ring-1 ring-clay-ink" : `bg-white text-foreground ${rsvpRing(g.rsvp)}`
+              className={`absolute z-10 max-w-[84px] -translate-x-1/2 -translate-y-1/2 cursor-grab truncate rounded-full px-2 py-0.5 text-center text-2xs font-medium shadow-sm transition-colors active:cursor-grabbing ${
+                picked ? "bg-clay-ink text-background ring-1 ring-clay-ink" : `bg-panel text-foreground ${rsvpRing(g.rsvp)}`
               }`}
               style={{ left: tableW / 2 + pt.x, top: tableH / 2 + pt.y }}
               title={g.companions > 0 ? `${g.name} (+${g.companions})` : g.name}
@@ -420,7 +420,7 @@ function LayoutPreview({ kind }: { kind: "pista" | "cuadricula" | "largas" }) {
 
 function ShapeIcon({ shape }: { shape: TableShape }) {
   const zone = shape.startsWith("zone");
-  const cls = zone ? "border-2 border-dashed border-amber-400 bg-amber-50" : "border-2 border-clay bg-white";
+  const cls = zone ? "border-2 border-dashed border-amber-400 bg-amber-50" : "border-2 border-clay bg-panel";
   if (shape === "round" || shape === "zone-circle") return <span className={`block size-8 rounded-full ${cls}`} />;
   if (shape === "head") return <span className={`block h-4 w-12 rounded-md ${cls}`} />;
   return <span className={`block h-7 w-11 rounded-lg ${cls}`} />;
@@ -800,7 +800,7 @@ export function Mesas({
       <div className="mb-6 overflow-x-auto rounded-3xl bg-panel p-4 ring-1 ring-foreground/5">
         <div className="flex min-w-max gap-6">
           <div>
-            <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-clay-ink">{tr("Mesas para invitados")}</p>
+            <p className="mb-2 font-mono text-2xs uppercase tracking-[0.2em] text-clay-ink">{tr("Mesas para invitados")}</p>
             <div className="flex gap-2">
               {(
                 [
@@ -819,13 +819,13 @@ export function Mesas({
                     <span className="grid h-8 place-items-center">
                       <ShapeIcon shape={it.shape} />
                     </span>
-                    <span className="text-[11px]">{tr(it.label)}</span>
+                    <span className="text-2xs">{tr(it.label)}</span>
                   </button>
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
                       onClick={() => setCaps((c) => ({ ...c, [it.shape]: Math.max(1, c[it.shape] - 1) }))}
-                      className="grid size-6 place-items-center rounded-full ring-1 ring-line hover:ring-clay-ink"
+                      className="grid size-9 place-items-center rounded-full ring-1 ring-line hover:ring-clay-ink"
                       aria-label={tr("Menos plazas")}
                     >
                       <Minus className="size-3" />
@@ -834,7 +834,7 @@ export function Mesas({
                     <button
                       type="button"
                       onClick={() => setCaps((c) => ({ ...c, [it.shape]: Math.min(20, c[it.shape] + 1) }))}
-                      className="grid size-6 place-items-center rounded-full ring-1 ring-line hover:ring-clay-ink"
+                      className="grid size-9 place-items-center rounded-full ring-1 ring-line hover:ring-clay-ink"
                       aria-label={tr("Más plazas")}
                     >
                       <Plus className="size-3" />
@@ -846,7 +846,7 @@ export function Mesas({
           </div>
 
           <div>
-            <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-clay-ink">✨ {tr("Rincones a vuestro aire")}</p>
+            <p className="mb-2 font-mono text-2xs uppercase tracking-[0.2em] text-clay-ink">✨ {tr("Rincones a vuestro aire")}</p>
             <div className="flex gap-2">
               {(
                 [
@@ -863,7 +863,7 @@ export function Mesas({
                   <span className="grid h-8 place-items-center">
                     <ShapeIcon shape={it.shape} />
                   </span>
-                  <span className="text-[11px]">{tr(it.label)}</span>
+                  <span className="text-2xs">{tr(it.label)}</span>
                 </button>
               ))}
               {(
@@ -886,7 +886,7 @@ export function Mesas({
                   <span className="grid h-8 place-items-center text-2xl leading-none" aria-hidden>
                     {zoneIcon(it.name)}
                   </span>
-                  <span className="whitespace-nowrap text-[11px]">{tr(it.name)}</span>
+                  <span className="whitespace-nowrap text-2xs">{tr(it.name)}</span>
                 </button>
               ))}
             </div>
@@ -942,7 +942,7 @@ export function Mesas({
         >
           {tables.length === 0 && (
             <div className="sticky left-0 top-0 w-full max-w-[min(100vw-3rem,56rem)] p-4 sm:p-8">
-              <div className="rounded-3xl bg-white/95 p-5 text-center shadow-md sm:p-7">
+              <div className="rounded-3xl bg-panel/95 p-5 text-center shadow-md sm:p-7">
                 <h3 className="font-display text-2xl font-semibold">{tr("Empezad con una distribución")}</h3>
                 <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
                   {tr("Pensada para vuestros {n} invitados. Luego podéis mover, añadir o quitar lo que queráis.", { n: seatsNeeded })}
@@ -955,7 +955,7 @@ export function Mesas({
                   >
                     <Plus className="size-6 text-clay-ink" />
                     <span className="font-display text-base font-semibold">{tr("Desde cero")}</span>
-                    <span className="text-[11px] text-muted-foreground">{tr("Salón vacío")}</span>
+                    <span className="text-2xs text-muted-foreground">{tr("Salón vacío")}</span>
                   </button>
                   {LAYOUTS.map((l) => (
                     <button
@@ -966,7 +966,7 @@ export function Mesas({
                     >
                       <LayoutPreview kind={l.key} />
                       <span className="font-display text-base font-semibold leading-tight">{tr(l.title)}</span>
-                      <span className="text-[11px] text-muted-foreground">{l.sub(l.key === "largas" ? longNeeded : roundsNeeded)}</span>
+                      <span className="text-2xs text-muted-foreground">{l.sub(l.key === "largas" ? longNeeded : roundsNeeded)}</span>
                     </button>
                   ))}
                 </div>
@@ -1052,7 +1052,7 @@ export function Mesas({
                 </button>
               </div>
               <label className="mb-4 flex flex-col gap-1">
-                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">{tr("Nombre")}</span>
+                <span className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">{tr("Nombre")}</span>
                 <input
                   defaultValue={selectedTable.name}
                   placeholder={tr("DJ, fotógrafo, banda, barra…")}
@@ -1067,7 +1067,7 @@ export function Mesas({
                 />
               </label>
               <div className="mb-4">
-                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">{tr("Forma")}</span>
+                <span className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">{tr("Forma")}</span>
                 <div className="mt-1 grid grid-cols-2 gap-2">
                   {(
                     [
@@ -1089,7 +1089,7 @@ export function Mesas({
                 </div>
               </div>
               <div className="mb-5">
-                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">{tr("Tamaño")}</span>
+                <span className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">{tr("Tamaño")}</span>
                 <div className="mt-1 grid grid-cols-3 gap-2">
                   {(["Pequeño", "Mediano", "Grande"] as const).map((label, i) => (
                     <button
@@ -1129,7 +1129,7 @@ export function Mesas({
 
               <div className="mb-4 flex gap-3">
                 <label className="flex flex-1 flex-col gap-1">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+                  <span className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">
                     {tr("Nombre")}
                   </span>
                   <input
@@ -1143,7 +1143,7 @@ export function Mesas({
                   />
                 </label>
                 <label className="flex w-20 flex-col gap-1">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+                  <span className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">
                     {tr("Plazas")}
                   </span>
                   <input
@@ -1162,7 +1162,7 @@ export function Mesas({
 
               <div className="mb-4">
                 <label className="flex flex-col gap-1">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+                  <span className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">
                     {tr("Forma")}
                   </span>
                   <select
@@ -1183,11 +1183,11 @@ export function Mesas({
 
               <div className="mb-4">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+                  <span className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">
                     {tr("Sentados ({n})", { n: selectedGuests.length })}
                   </span>
                   {selectedGuests.length > 1 && (
-                    <span className="font-mono text-[9px] text-muted-foreground">
+                    <span className="font-mono text-2xs text-muted-foreground">
                       {tr("Arrastrad para reordenar")}
                     </span>
                   )}
@@ -1220,10 +1220,10 @@ export function Mesas({
                       title={tr(RSVP_LABEL[g.rsvp] ?? g.rsvp)}
                     >
                       <GripVertical className="size-3.5 shrink-0 cursor-grab text-muted-foreground/60" />
-                      <span className="font-mono text-[9px] text-muted-foreground/50">{idx + 1}</span>
+                      <span className="font-mono text-2xs text-muted-foreground/50">{idx + 1}</span>
                       <span className="flex-1 truncate">{g.name}</span>
                       {g.companions > 0 && (
-                        <span className="font-mono text-[10px] text-muted-foreground">
+                        <span className="font-mono text-2xs text-muted-foreground">
                           +{g.companions}
                         </span>
                       )}
@@ -1247,8 +1247,9 @@ export function Mesas({
                       </button>
                       <button
                         onClick={() => seatGuest(g.id, null)}
-                        className="text-muted-foreground hover:text-foreground"
+                        className="-m-1 p-2 text-muted-foreground hover:text-foreground"
                         title={tr("Quitar de la mesa")}
+                        aria-label={tr("Quitar de la mesa")}
                       >
                         <X className="size-3.5" />
                       </button>
@@ -1301,11 +1302,11 @@ export function Mesas({
                 >
                   <span className="flex-1 truncate">{g.name}</span>
                   {g.companions > 0 && (
-                    <span className="font-mono text-[10px] text-muted-foreground">
+                    <span className="font-mono text-2xs text-muted-foreground">
                       +{g.companions}
                     </span>
                   )}
-                  <span className="font-mono text-[9px] uppercase text-muted-foreground">
+                  <span className="font-mono text-2xs uppercase text-muted-foreground">
                     {tr(RSVP_LABEL[g.rsvp] ?? g.rsvp)}
                   </span>
                 </li>

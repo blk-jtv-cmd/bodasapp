@@ -151,7 +151,7 @@ export function RsvpLinkCard({
             <h2 className="font-display text-xl font-semibold">{t("Confirmaciones online")}</h2>
             {s.rsvp_token && (
               <span
-                className={`rounded-full px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] ${
+                className={`rounded-full px-2 py-0.5 font-mono text-2xs uppercase tracking-[0.12em] ${
                   accepting ? "bg-clay-soft text-clay-ink" : "bg-muted text-muted-foreground"
                 }`}
               >

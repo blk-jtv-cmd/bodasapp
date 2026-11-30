@@ -71,7 +71,7 @@ function GiftPage() {
 
       <main className="mx-auto grid w-full max-w-5xl flex-1 gap-10 px-4 py-10 sm:px-6 sm:py-16 md:grid-cols-[1fr_1.1fr]">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-clay-ink">🎁 {t("Tarjeta regalo")}</p>
+          <p className="font-mono text-2xs uppercase tracking-[0.25em] text-clay-ink">🎁 {t("Tarjeta regalo")}</p>
           <h1 className="mt-3 text-balance font-display text-4xl leading-tight sm:text-5xl">
             {t("Regala una boda en orden")}
           </h1>
@@ -99,7 +99,7 @@ function GiftPage() {
             <span className="mb-1 font-display text-2xl">€</span>
           </div>
           {pricing.offer && (
-            <p className="mt-2 inline-flex rounded-xl bg-clay px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em]">
+            <p className="mt-2 inline-flex rounded-xl bg-clay px-3 py-1 font-mono text-2xs uppercase tracking-[0.18em]">
               {t("Oferta {label} · después {price} €", { label: OFFER.label, price: BASE_PRICE })}
             </p>
           )}

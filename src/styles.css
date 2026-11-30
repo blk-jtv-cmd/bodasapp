@@ -81,6 +81,8 @@
   --font-mono: "JetBrains Mono", monospace;
   --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
   --animate-rise: rise 700ms var(--ease-soft) both;
+  /* Tamaño mínimo para etiquetas pequeñas en mayúsculas (11px) */
+  --text-2xs: 0.6875rem;
 }
 
 :root {
@@ -92,25 +94,25 @@
   --card-foreground: oklch(0.24 0.02 55);
   --popover: oklch(0.982 0.015 88);
   --popover-foreground: oklch(0.24 0.02 55);
-  --primary: oklch(0.56 0.11 2);
+  --primary: oklch(0.5 0.11 2);
   --primary-foreground: oklch(0.97 0.02 88);
   --secondary: oklch(0.94 0.02 80);
   --secondary-foreground: oklch(0.24 0.02 55);
   --muted: oklch(0.94 0.02 80);
-  --muted-foreground: oklch(0.24 0.02 55 / 0.6);
+  --muted-foreground: oklch(0.45 0.02 55);
   --accent: oklch(0.94 0.02 80);
   --accent-foreground: oklch(0.24 0.02 55);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.24 0.02 55 / 0.12);
   --input: oklch(0.24 0.02 55 / 0.12);
-  --ring: oklch(0.56 0.11 2);
+  --ring: oklch(0.5 0.11 2);
   --line: oklch(0.24 0.02 55 / 0.12);
   /* Rosa pastel (como el corazón del logo): fondos, botones y gráficos */
   --clay: oklch(0.85 0.065 8);
   --clay-soft: oklch(0.95 0.025 8);
   /* Rosa más intenso para textos y bordes, para que se lean bien */
-  --clay-ink: oklch(0.56 0.11 2);
+  --clay-ink: oklch(0.5 0.11 2);
 }
 
 @keyframes rise {
@@ -138,5 +140,22 @@
   ::selection {
     background-color: var(--color-clay);
     color: var(--color-foreground);
+  }
+
+  /* Contorno visible al navegar con el teclado */
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Respeta la opción del sistema "reducir movimiento" */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

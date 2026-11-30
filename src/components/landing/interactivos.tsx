@@ -3,7 +3,7 @@ import { locale, t as tr, useI18n } from "@/i18n";
 import { withPrice } from "@/lib/pricing";
 import { usePricing } from "@/lib/pricing-context";
 
-const eyebrow = "mb-4 font-mono text-[11px] uppercase tracking-[0.25em] text-clay-ink";
+const eyebrow = "mb-4 font-mono text-2xs uppercase tracking-[0.25em] text-clay-ink";
 const h2 = "text-balance font-display text-4xl tracking-tight md:text-5xl";
 const card = "rounded-2xl bg-panel p-6 ring-1 ring-foreground/5 sm:p-8";
 const chip = (active: boolean) =>
@@ -132,7 +132,7 @@ export function BudgetCalculator() {
         <div className={card}>
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
-              <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+              <div className="font-mono text-2xs uppercase tracking-[0.2em] text-muted-foreground">
                 {tr("Presupuesto orientativo")}
               </div>
               <div className="mt-1 font-display text-5xl font-semibold">{euros(total)}</div>
@@ -191,7 +191,7 @@ export function ChecklistDemo() {
         </div>
         <div className={card}>
           <div className="mb-5 flex items-baseline justify-between">
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-clay-ink">{tr("Progreso")}</span>
+            <span className="font-mono text-2xs uppercase tracking-[0.2em] text-clay-ink">{tr("Progreso")}</span>
             <span className="text-sm text-muted-foreground">
               {tr("{done} de {total}", { done: count, total: SAMPLE_TASKS.length })} ·{" "}
               <span className="font-medium text-foreground">{pct}%</span>
@@ -211,7 +211,7 @@ export function ChecklistDemo() {
                     className="size-4 accent-clay-ink"
                   />
                   <span className={done[i] ? "text-muted-foreground line-through" : ""}>{tr(task)}</span>
-                  <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                  <span className="ml-auto font-mono text-2xs uppercase tracking-[0.12em] text-muted-foreground">
                     {tr(when)}
                   </span>
                 </label>
@@ -385,7 +385,7 @@ export function SeatingDemo() {
                   : it.kind === "mesa"
                   ? "size-[12%] min-h-10 min-w-10 rounded-full bg-background ring-2 ring-clay font-display text-lg font-semibold"
                   : it.kind === "pista"
-                    ? "h-[24%] w-[26%] rounded-xl border-2 border-dashed border-clay-ink/50 bg-clay-soft/60 font-mono text-[10px] uppercase tracking-[0.2em] text-clay-ink"
+                    ? "h-[24%] w-[26%] rounded-xl border-2 border-dashed border-clay-ink/50 bg-clay-soft/60 font-mono text-2xs uppercase tracking-[0.2em] text-clay-ink"
                     : "rounded-full bg-clay px-4 py-2 text-xs font-medium";
               return (
                 <button

@@ -475,7 +475,7 @@ function PanelPage() {
 
   if (loading || !wedding || !userId) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
+      <div className="flex min-h-screen items-center justify-center bg-background font-mono text-2xs uppercase tracking-[0.25em] text-muted-foreground">
         {tr("Preparando vuestro plan…")}
       </div>
     );
@@ -492,7 +492,7 @@ function PanelPage() {
           <BrandName className="justify-self-start" />
           <BrandLogo />
           <div className="flex items-center gap-3 justify-self-end sm:gap-5">
-            <span className="hidden font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground sm:inline">
+            <span className="hidden font-mono text-2xs uppercase tracking-[0.2em] text-muted-foreground sm:inline">
               {wedding.partner_one || tr("Novia")} &amp; {wedding.partner_two || tr("Novio")}
               {daysLeft !== null &&
                 ` · ${tr("Día {n}", { n: daysLeft >= 0 ? `−${daysLeft}` : `+${Math.abs(daysLeft)}` })}`}
@@ -511,15 +511,16 @@ function PanelPage() {
             <button
               key={key}
               onClick={() => setTab(key)}
+              aria-current={tab === key ? "page" : undefined}
               className={`whitespace-nowrap border-b-2 pb-1 transition-colors ${
                 tab === key
-                  ? "border-clay text-foreground"
+                  ? "border-clay-ink text-foreground"
                   : "border-transparent text-muted-foreground hover:text-foreground"
               }`}
             >
               {tr(label)}
               {!wedding.plan_active && PAID_TABS.includes(key) && (
-                <span aria-label={tr("Requiere el plan completo")} className="ml-1 text-[10px] opacity-60">
+                <span aria-label={tr("Requiere el plan completo")} className="ml-1 text-2xs opacity-60">
                   🔒
                 </span>
               )}
@@ -650,7 +651,7 @@ function PanelPage() {
                   window.scrollTo({ top: 0 });
                 }}
                 aria-current={active ? "page" : undefined}
-                className={`relative flex min-w-[68px] flex-1 flex-col items-center gap-1 px-1 pb-2 pt-2.5 text-[10px] transition-colors ${
+                className={`relative flex min-w-[68px] flex-1 flex-col items-center gap-1 px-1 pb-2 pt-2.5 text-2xs transition-colors ${
                   active ? "text-clay-ink" : "text-muted-foreground"
                 }`}
               >
@@ -718,7 +719,7 @@ function ExcelDownload() {
           🎁
         </span>
         <div>
-          <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-clay-ink">{tr("Vuestro regalo")}</div>
+          <div className="font-mono text-2xs uppercase tracking-[0.2em] text-clay-ink">{tr("Vuestro regalo")}</div>
           <div className="font-display text-lg font-semibold">{tr("La plantilla en Excel es vuestra")}</div>
           <p className="text-sm text-muted-foreground">
             {tr("Gracias por confiar en nosotros. Descargadla y usadla en Excel, Numbers o Google Sheets.")}
@@ -805,7 +806,7 @@ function PayButton({ url: fallbackUrl }: { url: string | null }) {
         {busy ? tr("Un momento…") : withPrice(tr("Desbloquear por 37€"), pricing)}
       </button>
       {pricing.offer && (
-        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-clay-ink">
+        <span className="font-mono text-2xs uppercase tracking-[0.18em] text-clay-ink">
           {tr("Oferta {label} · después {price} €", { label: OFFER.label, price: BASE_PRICE })}
         </span>
       )}
@@ -848,7 +849,7 @@ function Stat({
 }) {
   return (
     <div className="rounded-2xl bg-panel p-6 ring-1 ring-foreground/5">
-      <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">{label}</div>
+      <div className="font-mono text-2xs uppercase tracking-[0.18em] text-muted-foreground">{label}</div>
       <div className="mt-2 font-display text-3xl font-semibold">{value}</div>
       {hint && <div className="mt-1 text-xs text-muted-foreground">{hint}</div>}
     </div>
@@ -878,7 +879,7 @@ function LiveCountdown({ date, time }: { date: string; time: string | null }) {
           <div className={`font-display text-3xl font-semibold tabular-nums leading-none ${i === 3 ? "text-clay-ink" : ""}`}>
             {String(n).padStart(i === 0 ? 1 : 2, "0")}
           </div>
-          <div className="mt-1 font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">{label}</div>
+          <div className="mt-1 font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">{label}</div>
         </div>
       ))}
     </div>
@@ -983,7 +984,7 @@ function Resumen({
     <div className="space-y-8">
       <section className="grid gap-8 border-y border-line py-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end sm:py-10">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-clay-ink">{tr("Vuestro espacio")}</p>
+          <p className="font-mono text-2xs uppercase tracking-[0.2em] text-clay-ink">{tr("Vuestro espacio")}</p>
           <h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold leading-none sm:text-5xl">
             {tr("Bienvenidos, {a} y {b}", { a: firstName, b: secondName })}
           </h1>
@@ -997,7 +998,7 @@ function Resumen({
           ) : (
             <p className="font-display text-3xl font-semibold leading-tight">{countdownLabel}</p>
           )}
-          <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+          <p className="mt-1 font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">
             {countdownDetail}
           </p>
         </div>
@@ -1041,7 +1042,7 @@ function Resumen({
           💡
         </span>
         <div className="min-w-0 flex-1 basis-[calc(100%-3rem)] sm:basis-0">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-clay-ink">{tr("Vuestro siguiente paso")}</p>
+          <p className="font-mono text-2xs uppercase tracking-[0.2em] text-clay-ink">{tr("Vuestro siguiente paso")}</p>
           <p className="mt-1 text-sm leading-6">{tip.text}</p>
         </div>
         <button
@@ -1084,7 +1085,7 @@ function Resumen({
                     [tr("Disponible"), total - budget.actual],
                   ].map(([label, n]) => (
                     <div key={String(label)}>
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">{label}</dt>
+                      <dt className="font-mono text-2xs uppercase tracking-[0.12em] text-muted-foreground">{label}</dt>
                       <dd className="mt-0.5 font-medium">{money(Number(n), wedding.currency)}</dd>
                     </div>
                   ))}
@@ -1121,7 +1122,7 @@ function Resumen({
                     [tr("No asisten"), rsvp.rechazado],
                   ].map(([label, n]) => (
                     <div key={String(label)}>
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">{label}</dt>
+                      <dt className="font-mono text-2xs uppercase tracking-[0.12em] text-muted-foreground">{label}</dt>
                       <dd className="mt-0.5 font-medium">{n}</dd>
                     </div>
                   ))}
@@ -1148,7 +1149,7 @@ function Resumen({
                 />
                 <span className="min-w-0 flex-1">{tr(t.title)}</span>
                 <span
-                  className={`ml-auto shrink-0 font-mono text-[10px] uppercase tracking-[0.15em] ${
+                  className={`ml-auto shrink-0 font-mono text-2xs uppercase tracking-[0.15em] ${
                     (dueOf(t) ?? "9") < today ? "text-clay-ink" : "text-muted-foreground"
                   }`}
                 >
@@ -1480,7 +1481,7 @@ function Invitados({
           [tr("Niños"), guests.filter((g) => g.is_child).length],
         ].map(([label, n]) => (
           <div key={String(label)} className="rounded-2xl bg-panel px-4 py-3 ring-1 ring-foreground/5">
-            <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">{label}</div>
+            <div className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">{label}</div>
             <div className="mt-1 font-display text-2xl font-semibold">{n}</div>
           </div>
         ))}
@@ -1559,7 +1560,7 @@ function Invitados({
                 </PieChart>
               </ResponsiveContainer>
               <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                <span className="font-mono text-2xs uppercase tracking-[0.18em] text-muted-foreground">
                   {tr("Invitados")}
                 </span>
                 <span className="font-display text-2xl font-semibold">{guests.length}</span>
@@ -1813,32 +1814,32 @@ function Invitados({
             {(() => {
               const n = companionsOf(g.id).length + (g.companions || 0);
               return n > 0 ? (
-                <span className="rounded-full bg-clay-soft px-2 py-0.5 font-mono text-[10px] text-clay-ink">+{n}</span>
+                <span className="rounded-full bg-clay-soft px-2 py-0.5 font-mono text-2xs text-clay-ink">+{n}</span>
               ) : null;
             })()}
-            <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+            <span className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">
               {g.companion_of
                 ? tr("Viene con {name}", { name: guests.find((x) => x.id === g.companion_of)?.name ?? "—" })
                 : tr(g.guest_group)}
               {g.invited_by && ` · ${tr("de {name}", { name: tr(g.invited_by) })}`}
             </span>
             {tableName(g.table_number) && (
-              <span className="rounded-full bg-background px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-clay-ink ring-1 ring-clay/40">
+              <span className="rounded-full bg-background px-2 py-0.5 font-mono text-2xs uppercase tracking-[0.12em] text-clay-ink ring-1 ring-clay/40">
                 {tableName(g.table_number)}
               </span>
             )}
             {g.is_child && (
-              <span className="rounded-full bg-clay-soft px-2 py-0.5 text-[10px] text-foreground/80">🧒 {tr("Niño/a")}</span>
+              <span className="rounded-full bg-clay-soft px-2 py-0.5 text-2xs text-foreground/80">🧒 {tr("Niño/a")}</span>
             )}
             {(g.allergies ?? []).map((a) => (
-              <span key={a} className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] text-amber-800 ring-1 ring-amber-200">
+              <span key={a} className="rounded-full bg-amber-50 px-2 py-0.5 text-2xs text-amber-800 ring-1 ring-amber-200">
                 ⚠️ {tr(a)}
               </span>
             ))}
             {g.rsvp_via === "nuevo" ? (
               <span
                 title={tr("Se ha apuntado con el enlace y no estaba en vuestra lista")}
-                className="rounded-full bg-clay-ink px-2 py-0.5 text-[10px] text-background"
+                className="rounded-full bg-clay-ink px-2 py-0.5 text-2xs text-background"
               >
                 ✨ {tr("Nuevo por el enlace")}
               </span>
@@ -1846,7 +1847,7 @@ function Invitados({
               g.rsvp_at && (
                 <span
                   title={new Intl.DateTimeFormat(locale(), { dateStyle: "medium", timeStyle: "short" }).format(new Date(g.rsvp_at))}
-                  className="rounded-full bg-background px-2 py-0.5 text-[10px] text-clay-ink ring-1 ring-clay/40"
+                  className="rounded-full bg-background px-2 py-0.5 text-2xs text-clay-ink ring-1 ring-clay/40"
                 >
                   ✉️ {tr("Respondió online")}
                 </span>
@@ -2225,7 +2226,7 @@ function Proveedores({
           if (editing?.id === v.id) {
             const field = (key: "name" | "contact" | "phone" | "email" | "website" | "price", label: string, extra = {}) => (
               <label className="flex flex-col gap-1">
-                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">{label}</span>
+                <span className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">{label}</span>
                 <input
                   value={editing[key]}
                   onChange={(e) => setEditing({ ...editing, [key]: e.target.value })}
@@ -2242,7 +2243,7 @@ function Proveedores({
               >
                 {field("name", tr("Nombre"), { required: true, autoFocus: true })}
                 <label className="flex flex-col gap-1">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+                  <span className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">
                     {tr("Categoría")}
                   </span>
                   <select
@@ -2282,7 +2283,7 @@ function Proveedores({
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="font-display text-xl font-semibold">{v.name}</div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-clay-ink">{catLabel(v.service, tr)}</div>
+                  <div className="font-mono text-2xs uppercase tracking-[0.15em] text-clay-ink">{catLabel(v.service, tr)}</div>
                 </div>
                 <div className="font-display text-lg">{money(Number(v.price), wedding.currency)}</div>
               </div>
@@ -2307,7 +2308,7 @@ function Proveedores({
 
               <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
                 <label className="flex flex-col gap-1">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+                  <span className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">
                     {tr("Señal pagada")}
                   </span>
                   <input
@@ -2321,7 +2322,7 @@ function Proveedores({
                   />
                 </label>
                 <div className="flex flex-col gap-1">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+                  <span className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">
                     {tr("Saldo pendiente")}
                   </span>
                   <span className={`py-1 ${pending > 0 ? "text-destructive" : "text-muted-foreground"}`}>
@@ -2567,7 +2568,7 @@ function Ajustes({
       <form onSubmit={save} className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="flex flex-col gap-1">
-            <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">{tr("Nombre 1")}</span>
+            <span className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">{tr("Nombre 1")}</span>
             <input
               value={form.partner_one}
               onChange={(e) => setForm({ ...form, partner_one: e.target.value })}
@@ -2576,7 +2577,7 @@ function Ajustes({
             />
           </label>
           <label className="flex flex-col gap-1">
-            <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">{tr("Nombre 2")}</span>
+            <span className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">{tr("Nombre 2")}</span>
             <input
               value={form.partner_two}
               onChange={(e) => setForm({ ...form, partner_two: e.target.value })}
@@ -2586,7 +2587,7 @@ function Ajustes({
           </label>
         </div>
         <label className="flex flex-col gap-1">
-          <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">{tr("Fecha de la boda")}</span>
+          <span className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">{tr("Fecha de la boda")}</span>
           <input
             type="date"
             value={form.wedding_date}
@@ -2595,7 +2596,7 @@ function Ajustes({
           />
         </label>
         <label className="flex flex-col gap-1">
-          <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">{tr("Lugar")}</span>
+          <span className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">{tr("Lugar")}</span>
           <input
             value={form.venue}
             onChange={(e) => setForm({ ...form, venue: e.target.value })}
@@ -2605,7 +2606,7 @@ function Ajustes({
         </label>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="flex flex-col gap-1">
-            <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">{tr("Invitados previstos")}</span>
+            <span className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">{tr("Invitados previstos")}</span>
             <input
               value={form.guest_target}
               onChange={(e) => setForm({ ...form, guest_target: e.target.value })}
@@ -2615,7 +2616,7 @@ function Ajustes({
             />
           </label>
           <label className="flex flex-col gap-1">
-            <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">{`${tr("Presupuesto total")} ${currencySymbol(form.currency)}`}</span>
+            <span className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">{`${tr("Presupuesto total")} ${currencySymbol(form.currency)}`}</span>
             <input
               value={form.total_budget}
               onChange={(e) => setForm({ ...form, total_budget: e.target.value })}
@@ -2626,7 +2627,7 @@ function Ajustes({
           </label>
         </div>
         <label className="flex flex-col gap-1">
-          <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+          <span className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">
             {tr("Moneda")}
           </span>
           <select

@@ -64,7 +64,7 @@ function Index() {
         <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-2 sm:gap-4 sm:px-6">
           <div className="flex min-w-0 flex-col justify-self-start">
             <BrandName />
-            <span className="hidden font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground sm:inline">
+            <span className="hidden font-mono text-2xs uppercase tracking-[0.25em] text-muted-foreground sm:inline">
               {withPrice(tr("Plan · 37€"), pricing)}
             </span>
           </div>
@@ -99,7 +99,7 @@ function Index() {
       <section className="relative">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-10 pt-16 lg:grid-cols-[1.05fr_1fr]">
           <div>
-            <div className="mb-6 font-mono text-[11px] uppercase tracking-[0.28em] text-clay-ink">
+            <div className="mb-6 font-mono text-2xs uppercase tracking-[0.28em] text-clay-ink">
               {tr("Para los novios · Todo en un solo plan")}
             </div>
             <h1
@@ -150,7 +150,7 @@ function Index() {
               </span>
             </Link>
             <div
-              className="mt-8 flex items-center gap-6 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground"
+              className="mt-8 flex items-center gap-6 font-mono text-2xs uppercase tracking-[0.18em] text-muted-foreground"
               style={{ animation: "rise 700ms var(--ease-soft) both", animationDelay: "320ms" }}
             >
               <span>{tr("Pago único")}</span>
@@ -166,14 +166,14 @@ function Index() {
           >
             <div className="rounded-2xl bg-panel p-5 ring-1 ring-foreground/5">
               <div className="mb-4 flex items-center justify-between">
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                <span className="font-mono text-2xs uppercase tracking-[0.2em] text-muted-foreground">
                   {tr("Panel · Elena & Marcos")}
                 </span>
-                <span className="font-mono text-[10px] text-clay-ink">{tr("Día −142")}</span>
+                <span className="font-mono text-2xs text-clay-ink">{tr("Día −142")}</span>
               </div>
               <div className="mb-4 grid grid-cols-2 gap-3">
                 <div className="rounded-xl bg-clay-soft p-3">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+                  <div className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">
                     {tr("Presupuesto")}
                   </div>
                   <div className="mt-1 font-display text-2xl font-semibold">8.240€</div>
@@ -182,7 +182,7 @@ function Index() {
                   </div>
                 </div>
                 <div className="rounded-xl bg-clay-soft p-3">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+                  <div className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">
                     {tr("Invitados")}
                   </div>
                   <div className="mt-1 font-display text-2xl font-semibold">
@@ -197,21 +197,21 @@ function Index() {
                 <div className="flex items-center gap-3 rounded-lg bg-background px-3 py-2.5">
                   <span className="size-4 rounded-full bg-clay/80" />
                   <span className="text-sm">{tr("Florista · confirmada")}</span>
-                  <span className="ml-auto font-mono text-[10px] text-muted-foreground">
+                  <span className="ml-auto font-mono text-2xs text-muted-foreground">
                     {tr("Jun 12")}
                   </span>
                 </div>
                 <div className="flex items-center gap-3 rounded-lg bg-background px-3 py-2.5">
                   <span className="size-4 rounded-full border border-clay/50" />
                   <span className="text-sm">{tr("Sala · por confirmar")}</span>
-                  <span className="ml-auto font-mono text-[10px] text-muted-foreground">
+                  <span className="ml-auto font-mono text-2xs text-muted-foreground">
                     {tr("Jun 20")}
                   </span>
                 </div>
               </div>
             </div>
             <div className="absolute -bottom-4 -left-4 hidden rounded-xl bg-clay-ink px-4 py-3 text-background sm:block">
-              <div className="font-mono text-[9px] uppercase tracking-[0.2em] opacity-60">
+              <div className="font-mono text-2xs uppercase tracking-[0.2em] opacity-60">
                 {tr("Este mes")}
               </div>
               <div className="font-display text-xl font-semibold">{tr("3 tareas pendientes")}</div>
@@ -222,7 +222,7 @@ function Index() {
 
       {/* Divider index */}
       <div className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3 font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3 font-mono text-2xs uppercase tracking-[0.25em] text-muted-foreground">
           <span>{tr("(a) La boda en tu cabeza")}</span>
           <span className="hidden sm:inline">{tr("(b) Pruébalo")}</span>
           <span className="hidden sm:inline">{tr("(c) Precio")}</span>
@@ -246,7 +246,7 @@ function Index() {
           {features.map((f) => (
             <div key={f.num} className={f.gift ? "relative bg-clay-soft p-7" : "bg-panel p-7"}>
               {f.gift && <span className="absolute right-6 top-6 text-2xl" aria-hidden>🎁</span>}
-              <div className="mb-4 font-mono text-[10px] uppercase tracking-[0.2em] text-clay-ink">
+              <div className="mb-4 font-mono text-2xs uppercase tracking-[0.2em] text-clay-ink">
                 {f.num} — {tr(f.tag)}
               </div>
               <h3 className="font-display text-2xl font-semibold">{tr(f.title)}</h3>
@@ -272,12 +272,12 @@ function Index() {
             <div className="absolute left-1/2 top-1/2 grid size-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-background text-4xl ring-4 ring-clay">
               🎁
             </div>
-            <span className="absolute -right-2 top-4 rotate-[8deg] rounded-full bg-clay-ink px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-background">
+            <span className="absolute -right-2 top-4 rotate-[8deg] rounded-full bg-clay-ink px-3 py-1 font-mono text-2xs uppercase tracking-[0.18em] text-background">
               {tr("Regalo")}
             </span>
           </div>
           <div className="text-center md:text-left">
-          <div className="mb-4 font-mono text-[11px] uppercase tracking-[0.25em] text-clay-ink">
+          <div className="mb-4 font-mono text-2xs uppercase tracking-[0.25em] text-clay-ink">
             {tr("Un regalo por confiar en nosotros")}
           </div>
           <h2 className="text-balance font-display text-4xl tracking-tight md:text-5xl">
@@ -286,7 +286,7 @@ function Index() {
           <p className="mt-4 max-w-2xl text-pretty text-muted-foreground">
             {tr("Al comprar el plan os regalamos nuestro planificador completo en hoja de cálculo: presupuesto, proveedores, fincas, invitados, mesas, menú, checklist y horario del día. Es vuestro para siempre, para usarlo en Excel, Numbers o Google Sheets cuando os apetezca.")}
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground md:justify-start">
+          <div className="mt-8 flex flex-wrap justify-center gap-2 font-mono text-2xs uppercase tracking-[0.18em] text-muted-foreground md:justify-start">
             {["Excel", "Numbers", "Google Sheets"].map((t) => (
               <span key={t} className="rounded-full bg-panel px-4 py-2 ring-1 ring-line">
                 {t}
@@ -302,7 +302,7 @@ function Index() {
         <div className="overflow-hidden rounded-3xl bg-foreground text-background">
           <div className="grid lg:grid-cols-[1fr_1.1fr]">
             <div className="p-10 lg:p-14">
-              <div className="mb-6 font-mono text-[10px] uppercase tracking-[0.25em] text-background/50">
+              <div className="mb-6 font-mono text-2xs uppercase tracking-[0.25em] text-background/50">
                 {tr("(c) El precio")}
               </div>
               <div className="flex items-end gap-2">
@@ -310,7 +310,7 @@ function Index() {
                 <span className="mb-3 font-display text-4xl">€</span>
               </div>
               {pricing.offer && (
-                <div className="mt-3 inline-flex rounded-full bg-clay px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-foreground">
+                <div className="mt-3 inline-flex rounded-full bg-clay px-3 py-1 font-mono text-2xs uppercase tracking-[0.18em] text-foreground">
                   {tr("Oferta {label} · después {price} €", { label: OFFER.label, price: BASE_PRICE })}
                 </div>
               )}
@@ -323,7 +323,7 @@ function Index() {
               >
                 {tr("Crear mi plan ahora")}
               </Link>
-              <div className="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-background/50">
+              <div className="mt-6 font-mono text-2xs uppercase tracking-[0.18em] text-background/50">
                 {tr("Pruébala gratis · paga solo si te convence")}
               </div>
               <Link
@@ -334,7 +334,7 @@ function Index() {
               </Link>
             </div>
             <div className="border-t border-background/15 p-10 lg:border-l lg:border-t-0 lg:p-14">
-              <div className="mb-5 font-mono text-[10px] uppercase tracking-[0.2em] text-background/50">
+              <div className="mb-5 font-mono text-2xs uppercase tracking-[0.2em] text-background/50">
                 {tr("Todo lo incluido")}
               </div>
               <ul className="space-y-3 text-sm">
@@ -348,7 +348,7 @@ function Index() {
               <div className="mt-6 flex items-center gap-3 rounded-2xl border border-dashed border-clay/60 px-4 py-3 text-sm">
                 <span className="text-2xl" aria-hidden>🎁</span>
                 <span>
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-clay">{tr("Y de regalo")}</span>
+                  <span className="block font-mono text-2xs uppercase tracking-[0.2em] text-clay">{tr("Y de regalo")}</span>
                   {tr("La plantilla en Excel con todo el planificador")}
                 </span>
               </div>
@@ -363,7 +363,7 @@ function Index() {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-10 md:flex-row">
           <span className="font-brand text-4xl leading-none">{BRAND_NAME}</span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+          <span className="font-mono text-2xs uppercase tracking-[0.2em] text-muted-foreground">
             {withPrice(tr("Un plan, una boda, 37€"), pricing)}
           </span>
           <Link to="/regalar" className="text-sm underline decoration-clay underline-offset-4 hover:text-clay-ink">

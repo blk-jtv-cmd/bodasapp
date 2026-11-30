@@ -25,7 +25,7 @@ export function AllergyPicker({
           key={a}
           type="button"
           onClick={() => toggle(a)}
-          className={`rounded-full px-2.5 py-1 text-[11px] ring-1 ${
+          className={`rounded-full px-2.5 py-1 text-2xs ring-1 ${
             value.includes(a) ? "bg-clay text-foreground ring-clay" : "bg-background text-muted-foreground ring-line"
           }`}
         >
@@ -49,9 +49,9 @@ export function AllergyPicker({
           }
         }}
         placeholder={tr("Otra…")}
-        className="w-24 rounded-full border border-line bg-background px-2.5 py-1 text-[11px] outline-none focus:border-clay-ink"
+        className="w-24 rounded-full border border-line bg-background px-2.5 py-1 text-2xs outline-none focus:border-clay-ink"
       />
-      <p className="basis-full text-[11px] text-muted-foreground">
+      <p className="basis-full text-2xs text-muted-foreground">
         🔒 {tr("Solo para organizar el menú con el catering.")}{" "}
         <a href="/legal/privacidad" target="_blank" rel="noreferrer" className="underline underline-offset-2">
           {tr("Más info")}

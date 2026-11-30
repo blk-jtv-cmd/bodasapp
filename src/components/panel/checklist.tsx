@@ -47,7 +47,7 @@ export const TASK_CATEGORIES = [
 
 const inputClass =
   "rounded-lg border border-line bg-background px-3 py-2 text-base outline-none focus:border-clay-ink sm:text-sm";
-const labelClass = "font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground";
+const labelClass = "font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground";
 
 const PRIORITIES: { key: Priority; label: string; cls: string }[] = [
   { key: "alta", label: "Alta", cls: "bg-clay-ink/10 text-clay-ink ring-clay-ink/30" },
@@ -189,7 +189,7 @@ export function Checklist({
 
       <div className="mb-6 rounded-2xl bg-panel p-5 ring-1 ring-foreground/5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-clay-ink">{tr("Progreso")}</span>
+          <span className="font-mono text-2xs uppercase tracking-[0.2em] text-clay-ink">{tr("Progreso")}</span>
           <span className="text-sm text-muted-foreground">
             {tr("{done} de {total} tareas", { done: completed, total: active.length })} ·{" "}
             <span className="font-medium text-foreground">{percent}%</span>
@@ -256,7 +256,7 @@ export function Checklist({
                     {!complete && folderDue && <span>· {tr("hasta el {date}", { date: shortDate(folderDue) })}</span>}
                   </span>
                   {f.late > 0 && (
-                    <span className="mt-2 inline-block rounded-full bg-clay-ink/10 px-2 py-0.5 font-mono text-[10px] text-clay-ink">
+                    <span className="mt-2 inline-block rounded-full bg-clay-ink/10 px-2 py-0.5 font-mono text-2xs text-clay-ink">
                       {tr("{n} con retraso", { n: f.late })}
                     </span>
                   )}
@@ -276,7 +276,7 @@ export function Checklist({
                       strokeDasharray={`${(pct / 100) * 97.4} 97.4`}
                     />
                   </svg>
-                  <span className="font-mono text-[10px] font-semibold">{pct}%</span>
+                  <span className="font-mono text-2xs font-semibold">{pct}%</span>
                 </span>
               </button>
 
@@ -304,7 +304,7 @@ export function Checklist({
                         >
                           {tr(t.title)}
                         </div>
-                        <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px]">
+                        <div className="mt-1 flex flex-wrap items-center gap-1.5 text-2xs">
                           {t.not_applicable ? (
                             <span className="text-muted-foreground">{tr("No aplica")}</span>
                           ) : (

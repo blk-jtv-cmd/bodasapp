@@ -194,7 +194,7 @@ function AuthPage() {
           <BrandName className="justify-self-start" />
           <BrandLogo />
           <div className="flex items-center gap-3 justify-self-end">
-            <span className="hidden font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground sm:inline">
+            <span className="hidden font-mono text-2xs uppercase tracking-[0.25em] text-muted-foreground sm:inline">
               {withPrice(tr("Plan · 37€"), pricing)}
             </span>
             <LanguageSwitcher />
@@ -219,7 +219,7 @@ function AuthPage() {
               />
             </div>
 
-            <div className="my-6 flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+            <div className="my-6 flex items-center gap-4 font-mono text-2xs uppercase tracking-[0.2em] text-muted-foreground">
               <span className="h-px flex-1 bg-line" />{tr("o")}<span className="h-px flex-1 bg-line" />
             </div>
           </>

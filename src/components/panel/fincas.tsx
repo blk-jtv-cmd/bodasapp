@@ -35,7 +35,7 @@ const FEATURES: { key: keyof Venue; label: string }[] = [
 
 function Label({ children }: { children: React.ReactNode }) {
   return (
-    <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+    <span className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">
       {children}
     </span>
   );
@@ -101,7 +101,7 @@ export function Fincas({
                 } ${discarded ? "opacity-60" : ""}`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+                  <span className="font-mono text-2xs uppercase tracking-[0.15em] text-muted-foreground">
                     {tr("Lugar {n}", { n: i + 1 })}
                   </span>
                   <div className="flex items-center gap-1" aria-label={tr("Calificación")}>
@@ -151,14 +151,14 @@ export function Fincas({
                     <Label>{tr("Precio total estimado")}</Label>
                     <NumberField value={v.price} onSave={(price) => patch(v.id, { price })} placeholder={`${tr("Importe")} (${currencySymbol(currency)})`} />
                     {minPrice !== null && Number(v.price) === minPrice && (
-                      <span className="text-[11px] font-medium text-clay-ink">{tr("★ Precio más bajo")}</span>
+                      <span className="text-2xs font-medium text-clay-ink">{tr("★ Precio más bajo")}</span>
                     )}
                   </label>
                   <label className="flex flex-col gap-1">
                     <Label>{tr("Capacidad máxima")}</Label>
                     <NumberField value={v.capacity} onSave={(capacity) => patch(v.id, { capacity })} placeholder={tr("Invitados")} integer />
                     {maxCapacity !== null && Number(v.capacity) === maxCapacity && (
-                      <span className="text-[11px] font-medium text-clay-ink">{tr("★ Mayor capacidad")}</span>
+                      <span className="text-2xs font-medium text-clay-ink">{tr("★ Mayor capacidad")}</span>
                     )}
                   </label>
                 </div>
@@ -211,7 +211,7 @@ export function Fincas({
                     onClick={() => {
                       if (window.confirm(v.name ? tr("¿Borrar {name}?", { name: v.name }) : tr("¿Borrar este lugar?"))) remove(v.id);
                     }}
-                    className="mb-2 text-muted-foreground transition-colors hover:text-destructive"
+                    className="p-2 text-muted-foreground transition-colors hover:text-destructive"
                     aria-label={tr("Borrar lugar")}
                   >
                     <Trash2 className="size-4" />
