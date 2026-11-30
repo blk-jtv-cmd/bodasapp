@@ -1,3 +1,5 @@
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import { Copy, ExternalLink, Link2, MailCheck, MessageCircle, Settings2 } from "lucide-react";
 import { toast } from "sonner";
@@ -166,7 +168,7 @@ export function RsvpLinkCard({
         {!s.rsvp_token && (
           <button
             onClick={create}
-            className="w-full rounded-full bg-clay px-5 py-2 text-sm font-medium hover:bg-clay-ink hover:text-background sm:w-auto"
+            className={cn(buttonVariants(), "w-full sm:w-auto")}
           >
             {t("Crear el enlace")}
           </button>
@@ -183,7 +185,7 @@ export function RsvpLinkCard({
               onClick={async () => {
                 if (await copy(url)) toast.success(t("Enlace copiado"));
               }}
-              className="inline-flex items-center gap-1.5 rounded-full bg-clay px-4 py-2 text-xs font-medium hover:bg-clay-ink hover:text-background"
+              className={buttonVariants({ size: "sm" })}
             >
               <Copy className="size-3.5" /> {t("Copiar")}
             </button>

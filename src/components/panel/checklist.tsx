@@ -1,3 +1,6 @@
+import { confirmar } from "@/components/confirm-dialog";
+import { PanelModal, PanelModalTitle } from "./panel-modal";
+import { buttonVariants } from "@/components/ui/button";
 import { useMemo, useState } from "react";
 import { ChevronDown, Copy, Lightbulb, Plus, Search, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
@@ -353,7 +356,7 @@ export function Checklist({
           <span className="text-muted-foreground">
             {tr("Hay {n} tareas sugeridas que aún no tenéis en vuestra lista.", { n: missing.length })}
           </span>
-          <button onClick={addSuggested} className="rounded-full bg-clay px-4 py-2 text-xs font-medium hover:bg-clay-ink hover:text-background">
+          <button onClick={addSuggested} className={buttonVariants({ size: "sm" })}>
             {tr("Añadirlas")}
           </button>
         </div>
@@ -447,7 +450,7 @@ function TaskSheet({
   }
 
   async function remove() {
-    if (!task || !window.confirm(tr("¿Borrar {name}?", { name: tr(task.title) }))) return;
+    if (!task || !(await confirmar(tr("¿Borrar {name}?", { name: tr(task.title) })))) return;
     await supabase.from("tasks").delete().eq("id", task.id);
     await onSaved();
   }
@@ -456,13 +459,12 @@ function TaskSheet({
     `rounded-full px-3 py-1.5 text-xs ring-1 ${on ? "bg-clay text-foreground ring-clay" : "bg-background text-muted-foreground ring-line"}`;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-foreground/30 sm:items-center" onClick={onClose}>
+    <PanelModal onClose={onClose}>
       <div
-        onClick={(e) => e.stopPropagation()}
-        className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-t-3xl bg-background p-5 shadow-xl sm:rounded-3xl sm:p-7"
+        className="pointer-events-auto max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-t-3xl bg-background p-5 shadow-xl sm:rounded-3xl sm:p-7"
       >
         <div className="mb-4 flex items-center justify-between gap-3">
-          <h3 className="font-display text-2xl">{task ? tr("Detalle de la tarea") : tr("Nueva tarea")}</h3>
+          <PanelModalTitle className="font-display text-2xl">{task ? tr("Detalle de la tarea") : tr("Nueva tarea")}</PanelModalTitle>
           <div className="flex gap-2">
             {task && (
               <button onClick={remove} aria-label={tr("Borrar")} className="grid size-9 place-items-center rounded-full bg-panel text-muted-foreground hover:text-clay-ink">
@@ -622,12 +624,12 @@ function TaskSheet({
           <button
             onClick={save}
             disabled={saving || !title.trim()}
-            className="rounded-full bg-clay px-6 py-2 text-sm font-medium hover:bg-clay-ink hover:text-background disabled:opacity-60"
+            className={buttonVariants()}
           >
             {saving ? tr("Un momento…") : tr("Guardar")}
           </button>
         </div>
       </div>
-    </div>
+    </PanelModal>
   );
 }

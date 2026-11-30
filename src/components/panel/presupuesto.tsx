@@ -1,3 +1,5 @@
+import { confirmar } from "@/components/confirm-dialog";
+import { buttonVariants } from "@/components/ui/button";
 import { useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { catLabel } from "@/lib/category-emoji";
@@ -414,7 +416,7 @@ export function Presupuesto({
           placeholder={tr("Nueva categoría")}
           className={`${inputClass} min-w-[220px]`}
         />
-        <button className="rounded-full bg-clay px-5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-clay-ink hover:text-background">
+        <button className={buttonVariants()}>
           {tr("Añadir categoría")}
         </button>
       </form>
@@ -468,7 +470,7 @@ export function Presupuesto({
                                 placeholder={tr("Notas (opcional)")}
                                 className={`${inputClass} min-w-[200px]`}
                               />
-                              <button className="rounded-full bg-clay px-4 py-2 text-xs font-medium text-foreground hover:bg-clay-ink hover:text-background">
+                              <button className={buttonVariants({ size: "sm" })}>
                                 {tr("Añadir")}
                               </button>
                               <button
@@ -545,7 +547,7 @@ export function Presupuesto({
                           />
                           <button
                             onClick={async () => {
-                              if (!window.confirm(tr("¿Borrar {name}?", { name: x.concept }))) return;
+                              if (!(await confirmar(tr("¿Borrar {name}?", { name: x.concept })))) return;
                               await supabase.from("expenses").delete().eq("id", x.id);
                               await reload();
                             }}
@@ -686,7 +688,7 @@ export function Presupuesto({
                             <td className="px-4 py-2 text-right">
                               <button
                                 onClick={async () => {
-                                  if (!window.confirm(tr("¿Borrar {name}?", { name: x.concept }))) return;
+                                  if (!(await confirmar(tr("¿Borrar {name}?", { name: x.concept })))) return;
                                   await supabase.from("expenses").delete().eq("id", x.id);
                                   await reload();
                                 }}

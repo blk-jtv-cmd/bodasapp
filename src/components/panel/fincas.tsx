@@ -1,3 +1,6 @@
+import { CardListSkeleton } from "@/components/ui/skeleton";
+import { confirmar } from "@/components/confirm-dialog";
+import { buttonVariants } from "@/components/ui/button";
 import { useMemo } from "react";
 import { Plus, Star, Trash2 } from "lucide-react";
 import { currencySymbol } from "@/lib/currency";
@@ -75,13 +78,13 @@ export function Fincas({
         <button
           type="button"
           onClick={() => add({ name: "" }, userId)}
-          className="inline-flex items-center gap-2 rounded-full bg-clay px-5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-clay-ink hover:text-background"
+          className={buttonVariants()}
         >
           <Plus className="size-4" /> {tr("Añadir lugar")}
         </button>
       </div>
 
-      {loading ? null : rows.length === 0 ? (
+      {loading ? <CardListSkeleton label={tr("Cargando…")} /> : rows.length === 0 ? (
         <div className="rounded-2xl bg-panel px-6 py-14 text-center ring-1 ring-foreground/5">
           <h3 className="font-display text-2xl font-semibold">{tr("Aún no habéis añadido ningún lugar")}</h3>
           <p className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground">
@@ -208,8 +211,8 @@ export function Fincas({
                   </label>
                   <button
                     type="button"
-                    onClick={() => {
-                      if (window.confirm(v.name ? tr("¿Borrar {name}?", { name: v.name }) : tr("¿Borrar este lugar?"))) remove(v.id);
+                    onClick={async () => {
+                      if ((await confirmar(v.name ? tr("¿Borrar {name}?", { name: v.name }) : tr("¿Borrar este lugar?")))) remove(v.id);
                     }}
                     className="p-2 text-muted-foreground transition-colors hover:text-destructive"
                     aria-label={tr("Borrar lugar")}

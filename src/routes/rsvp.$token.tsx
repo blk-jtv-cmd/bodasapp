@@ -1,3 +1,6 @@
+import { PageSkeleton } from "@/components/ui/skeleton";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { CalendarHeart, Clock, Heart, MapPin, Plus, X } from "lucide-react";
@@ -154,7 +157,7 @@ function RsvpPage() {
 
       <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-16 pt-4 sm:px-6">
         {!info ? (
-          <p className="py-24 text-center text-muted-foreground">{t("Cargando…")}</p>
+          <PageSkeleton label={t("Cargando…")} />
         ) : info.status !== "ok" ? (
           <div className="py-24 text-center">
             <p className="font-display text-3xl">{t("Este enlace no funciona")}</p>
@@ -243,7 +246,7 @@ function RsvpPage() {
                 />
                 <button
                   disabled={!name.trim() || busy}
-                  className="mt-4 w-full rounded-full bg-clay px-6 py-3 font-medium hover:bg-clay-ink hover:text-background disabled:opacity-50"
+                  className={cn(buttonVariants({ size: "lg" }), "mt-4 w-full")}
                 >
                   {t("Continuar")}
                 </button>

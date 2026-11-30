@@ -1,3 +1,5 @@
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -315,7 +317,7 @@ function AuthPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-full bg-clay px-5 py-3 font-medium text-foreground transition-colors hover:bg-clay-ink hover:text-background disabled:opacity-60"
+            className={cn(buttonVariants({ size: "lg" }), "w-full")}
           >
             {loading ? tr("Un momento…") : tr(submitLabel[mode])}
           </button>

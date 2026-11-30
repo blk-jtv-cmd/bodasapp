@@ -1,3 +1,5 @@
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Copy, Download, ExternalLink, MessageCircle } from "lucide-react";
@@ -82,7 +84,7 @@ function GiftReadyPage() {
         {state === "missing" && (
           <div className="py-24 text-center">
             <p className="font-display text-2xl">{t("No encontramos ningún regalo en esta dirección.")}</p>
-            <Link to="/regalar" className="mt-6 inline-block rounded-full bg-clay px-6 py-3 font-medium">
+            <Link to="/regalar" className={cn(buttonVariants({ size: "lg" }), "mt-6")}>
               {t("Regalar el plan")}
             </Link>
           </div>
@@ -106,7 +108,7 @@ function GiftReadyPage() {
                 href={`https://wa.me/?text=${encodeURIComponent(`${shareText} ${url}`)}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-clay px-5 py-3 text-sm font-medium hover:bg-clay-ink hover:text-background"
+                className={buttonVariants()}
               >
                 <MessageCircle className="size-4" /> {t("Enviar por WhatsApp")}
               </a>

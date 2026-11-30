@@ -1,3 +1,7 @@
+import { Skeleton } from "@/components/ui/skeleton";
+import { confirmar } from "@/components/confirm-dialog";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { catLabel } from "@/lib/category-emoji";
@@ -475,8 +479,26 @@ function PanelPage() {
 
   if (loading || !wedding || !userId) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background font-mono text-2xs uppercase tracking-[0.25em] text-muted-foreground">
-        {tr("Preparando vuestro plan…")}
+      <div className="min-h-screen bg-background" role="status" aria-live="polite">
+        <div className="border-b border-line">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
+            <Skeleton className="h-9 w-44" />
+            <Skeleton className="h-9 w-24 rounded-full" />
+          </div>
+        </div>
+        <div className="mx-auto max-w-6xl space-y-6 px-6 py-10">
+          <p className="font-mono text-2xs uppercase tracking-[0.25em] text-muted-foreground">
+            {tr("Preparando vuestro plan…")}
+          </p>
+          <Skeleton className="h-10 w-2/3 max-w-md" />
+          <Skeleton className="h-4 w-1/2 max-w-sm" />
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {[0, 1, 2, 3].map((i) => (
+              <Skeleton key={i} className="h-28" />
+            ))}
+          </div>
+          <Skeleton className="h-48" />
+        </div>
       </div>
     );
   }
@@ -730,7 +752,7 @@ function ExcelDownload() {
         type="button"
         onClick={download}
         disabled={loading}
-        className="relative w-full whitespace-nowrap rounded-full bg-clay px-5 py-2.5 text-sm font-medium transition-colors hover:bg-clay-ink hover:text-background disabled:opacity-60 sm:w-auto"
+        className={cn(buttonVariants(), "relative w-full sm:w-auto")}
       >
         {loading ? tr("Preparando…") : tr("Descargar mi regalo")}
       </button>
@@ -1300,9 +1322,8 @@ function Invitados({
         );
       } else if (wanted < current.length) {
         const toRemove = current.slice(wanted); // se quitan los últimos añadidos
-        const ok = window.confirm(
-          tr("Se quitarán estos acompañantes: {names}. ¿Seguir?", { names: toRemove.map((c) => c.name).join(", ") }),
-        );
+        const ok = (await confirmar(
+          tr("Se quitarán estos acompañantes: {names}. ¿Seguir?", { names: toRemove.map((c) => c.name).join(", ") }), "Continuar"));
         if (ok) await supabase.from("guests").delete().in("id", toRemove.map((c) => c.id));
       }
     }
@@ -1644,7 +1665,7 @@ function Invitados({
         <div className="basis-full">
           <AllergyPicker value={form.allergies} onChange={(allergies) => setForm({ ...form, allergies })} />
         </div>
-        <button className="rounded-full bg-clay px-5 py-2 text-sm font-medium text-foreground hover:bg-clay-ink hover:text-background">
+        <button className={buttonVariants()}>
           {tr("Añadir")}
         </button>
       </form>
@@ -1671,7 +1692,7 @@ function Invitados({
             </button>
             <button
               onClick={addMany}
-              className="rounded-full bg-clay px-4 py-1.5 text-sm font-medium hover:bg-clay-ink hover:text-background"
+              className={buttonVariants()}
             >
               {tr("Añadir {n}", { n: bulkText.split("\n").filter((x) => x.trim()).length })}
             </button>
@@ -1798,7 +1819,7 @@ function Invitados({
                 >
                   {tr("Cancelar")}
                 </button>
-                <button className="rounded-full bg-clay px-4 py-1.5 text-xs font-medium text-foreground hover:bg-clay-ink hover:text-background">
+                <button className={buttonVariants({ size: "sm" })}>
                   {tr("Guardar")}
                 </button>
               </form>
@@ -1919,7 +1940,7 @@ function Invitados({
                 const msg = comps
                   ? tr("¿Borrar {name} y sus {n} acompañantes?", { name: g.name, n: comps })
                   : tr("¿Borrar {name}?", { name: g.name });
-                if (!window.confirm(msg)) return;
+                if (!(await confirmar(msg))) return;
                 await supabase.from("guests").delete().eq("id", g.id);
                 await reload();
               }}
@@ -2203,7 +2224,7 @@ function Proveedores({
           placeholder={tr("Notas")}
           className={`${inputClass} sm:col-span-2`}
         />
-        <button className="rounded-full bg-clay px-5 py-2 text-sm font-medium text-foreground hover:bg-clay-ink hover:text-background">
+        <button className={buttonVariants()}>
           {tr("Añadir proveedor")}
         </button>
       </form>
@@ -2271,7 +2292,7 @@ function Proveedores({
                   >
                     {tr("Cancelar")}
                   </button>
-                  <button className="rounded-full bg-clay px-5 py-2 text-sm font-medium text-foreground hover:bg-clay-ink hover:text-background">
+                  <button className={buttonVariants()}>
                     {tr("Guardar")}
                   </button>
                 </div>
@@ -2382,7 +2403,7 @@ function Proveedores({
                 </button>
                 <button
                   onClick={async () => {
-                    if (!window.confirm(tr("¿Borrar {name}?", { name: v.name }))) return;
+                    if (!(await confirmar(tr("¿Borrar {name}?", { name: v.name })))) return;
                     await supabase.from("vendors").delete().eq("id", v.id);
                     await reload();
                   }}
@@ -2644,7 +2665,7 @@ function Ajustes({
         </label>
         <button
           disabled={saving}
-          className="rounded-full bg-clay px-6 py-3 font-medium text-foreground hover:bg-clay-ink hover:text-background disabled:opacity-60"
+          className={buttonVariants({ size: "lg" })}
         >
           {saving ? tr("Guardando…") : tr("Guardar")}
         </button>
@@ -2682,7 +2703,7 @@ function Ajustes({
           <button
             onClick={sendFeedback}
             disabled={sending || !feedback.trim()}
-            className="mt-2 rounded-full bg-clay px-5 py-2 text-sm font-medium hover:bg-clay-ink hover:text-background disabled:opacity-60"
+            className={cn(buttonVariants(), "mt-2")}
           >
             {sending ? tr("Un momento…") : tr("Enviar")}
           </button>

@@ -1,3 +1,5 @@
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Download, MoreVertical, Maximize2, RefreshCw, Share, SquarePlus, Zap } from "lucide-react";
@@ -111,7 +113,7 @@ function InstallPage() {
         {env?.installed ? (
           <div className="mt-10 rounded-3xl bg-clay-soft/70 p-8 text-center ring-1 ring-clay/30">
             <p className="font-display text-3xl">🎉 {tr("¡Ya la tenéis instalada!")}</p>
-            <Link to="/panel" className="mt-6 inline-block rounded-full bg-clay px-6 py-3 font-medium hover:bg-clay-ink hover:text-background">
+            <Link to="/panel" className={cn(buttonVariants({ size: "lg" }), "mt-6")}>
               {tr("Ir a vuestro panel")}
             </Link>
           </div>
@@ -160,7 +162,7 @@ function InstallPage() {
                   await prompt.prompt();
                   setPrompt(null);
                 }}
-                className="mb-8 w-full rounded-full bg-clay px-6 py-4 text-base font-medium hover:bg-clay-ink hover:text-background"
+                className={cn(buttonVariants({ size: "lg" }), "mb-8 w-full")}
               >
                 {tr("Instalar ahora")}
               </button>
