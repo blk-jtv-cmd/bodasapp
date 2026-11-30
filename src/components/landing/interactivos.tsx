@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { buttonVariants } from "@/components/ui/button";
 import { useRef, useState } from "react";
 import { locale, t as tr, useI18n } from "@/i18n";
@@ -58,6 +59,14 @@ export function MentalLoad() {
           <p className="mt-2 text-sm text-muted-foreground">
             {tr("Tu Boda en Orden lo junta todo en un solo lugar, para que veas qué está hecho, qué falta y qué toca ahora.")}
           </p>
+          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Link to="/auth" className={buttonVariants()}>
+              {tr("Crear mi cuenta gratis")}
+            </Link>
+            <span className="text-sm text-muted-foreground">
+              {tr("Empieza con el Checklist y el Cronograma, sin pagar nada.")}
+            </span>
+          </div>
         </div>
       </div>
     </section>

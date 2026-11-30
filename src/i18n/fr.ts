@@ -161,6 +161,7 @@ const dict: Record<string, string> = {
   "Empezar de nuevo": "Recommencer",
   "Gratis": "Gratuit",
   "Cada invitado confirma desde un enlace, también por WhatsApp: asistencia, acompañantes y alergias van directos a vuestra lista.": "Chaque invité répond depuis un lien, même par WhatsApp : présence, accompagnants et allergies arrivent directement dans votre liste.",
+  "Empieza con el Checklist y el Cronograma, sin pagar nada.": "Commence avec la Checklist et le Planning, sans rien payer.",
   "Crear mi cuenta gratis": "Créer mon compte gratuit",
   "Gratis: Resumen, Checklist y Cronograma. El plan completo, 37€ una sola vez, solo si te convence.": "Gratuit : Résumé, Checklist et Planning. Le plan complet, 37 € une seule fois, seulement s'il te plaît.",
   "Empezar mi plan · 37€": "Commencer mon plan · 37 €",
