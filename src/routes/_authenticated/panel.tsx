@@ -153,7 +153,7 @@ const TABS = [
 
 type TabKey = (typeof TABS)[number][0];
 
-// Secciones que solo se pueden usar después de pagar el plan.
+// Secciones que solo se pueden usar después de pagar el plan (Resumen, Checklist y Cronograma son gratis).
 // (La base de datos también las protege: sin pagar no se puede leer ni guardar nada en ellas.)
 const PAID_TABS: TabKey[] = [
   "presupuesto",
@@ -162,7 +162,6 @@ const PAID_TABS: TabKey[] = [
   "mesas",
   "menu",
   "proveedores",
-  "cronograma",
 ];
 
 const TAB_ICONS: Record<TabKey, typeof House> = {
@@ -558,7 +557,7 @@ function PanelPage() {
               <div className="font-display text-lg font-semibold">{tr("Plan gratuito")}</div>
               <p className="text-sm text-muted-foreground">
                 {withPrice(
-                  tr("Tenéis el Resumen y el Checklist. Desbloquead presupuesto, fincas, invitados, mesas, menú, proveedores y cronograma con un pago único de 37€, sin suscripciones. Y de regalo, la plantilla en Excel. 🎁"),
+                  tr("Tenéis el Resumen, el Checklist y el Cronograma. Desbloquead presupuesto, fincas, invitados, mesas, menú y proveedores con un pago único de 37€, sin suscripciones. Y de regalo, la plantilla en Excel. 🎁"),
                   pricing,
                 )}
               </p>
@@ -845,7 +844,7 @@ function Paywall({ url }: { url: string | null }) {
       <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight">{tr("Parte del plan completo")}</h2>
       <p className="mt-3 text-sm text-muted-foreground">
         {withPrice(
-          tr("Con un pago único de 37€ tendréis presupuesto, comparador de fincas, invitados, plano de mesas, menú, proveedores y el cronograma del día. Para siempre, sin suscripciones."),
+          tr("Con un pago único de 37€ tendréis presupuesto, comparador de fincas, invitados, plano de mesas, menú y proveedores. Para siempre, sin suscripciones."),
           pricing,
         )}
       </p>

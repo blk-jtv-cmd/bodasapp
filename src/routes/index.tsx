@@ -138,7 +138,7 @@ function Index() {
               className="mt-4 max-w-[44ch] text-pretty text-sm text-muted-foreground"
               style={{ animation: "rise 700ms var(--ease-soft) both", animationDelay: "250ms" }}
             >
-              {withPrice(tr("Gratis: Resumen y Checklist. El plan completo, 37€ una sola vez, solo si te convence."), pricing)}
+              {withPrice(tr("Gratis: Resumen, Checklist y Cronograma. El plan completo, 37€ una sola vez, solo si te convence."), pricing)}
             </p>
             <Link
               to="/regalar"

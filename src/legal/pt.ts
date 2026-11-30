@@ -184,7 +184,7 @@ const docs: LegalDocs = {
         h: "2. O que inclui",
         p: [
           "{brand} é uma ferramenta web para organizar o casamento: checklist, orçamento, comparador de quintas, convidados e planta das mesas, menu, fornecedores e cronograma do dia, além de um modelo Excel para descarregar.",
-          "Criar a conta é grátis e inclui o Resumo e a Checklist. As restantes secções e o modelo são desbloqueados com o pagamento do plano.",
+          "Criar a conta é grátis e inclui o Resumo, a Checklist e o Cronograma. As restantes secções e o modelo são desbloqueados com o pagamento do plano.",
         ],
       },
       {
