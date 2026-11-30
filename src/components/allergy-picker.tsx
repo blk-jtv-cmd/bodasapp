@@ -49,7 +49,7 @@ export function AllergyPicker({
           }
         }}
         placeholder={tr("Otra…")}
-        className="w-24 rounded-full border border-line bg-background px-2.5 py-1 text-2xs outline-none focus:border-clay-ink"
+        className="w-24 rounded-full border border-input bg-background px-2.5 py-1 text-2xs outline-none focus:border-clay-ink"
       />
       <p className="basis-full text-2xs text-muted-foreground">
         🔒 {tr("Solo para organizar el menú con el catering.")}{" "}

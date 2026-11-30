@@ -50,7 +50,7 @@ type Info = {
 
 const MAX_NEW = 5;
 const inputCls =
-  "w-full rounded-xl border border-line bg-background px-4 py-3 text-base outline-none focus:border-clay-ink";
+  "w-full rounded-xl border border-input bg-background px-4 py-3 text-base outline-none focus:border-clay-ink";
 
 // Nombre automático que pone la app a los acompañantes ("Acompañante de …", en cualquier idioma).
 const isAutoName = (n: string) => /^(Acompañante|Plus-one|Accompagnatore|Accompagnant|Acompanhante)/i.test(n);

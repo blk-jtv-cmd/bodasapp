@@ -433,7 +433,7 @@ function EditSheet({
                     <select
                       value={c.course}
                       onChange={(e) => setCourses(courses.map((x, j) => (j === i ? { ...x, course: e.target.value } : x)))}
-                      className="w-full min-w-0 rounded-lg border border-line bg-panel px-3 py-2 text-base outline-none focus:border-clay-ink sm:bg-background sm:text-sm"
+                      className="w-full min-w-0 rounded-lg border border-input bg-panel px-3 py-2 text-base outline-none focus:border-clay-ink sm:bg-background sm:text-sm"
                     >
                       {(COURSES.includes(c.course) ? COURSES : [c.course, ...COURSES]).map((o) => (
                         <option key={o} value={o}>

@@ -247,7 +247,7 @@ export function RsvpLinkCard({
                     type="date"
                     value={s.rsvp_deadline ?? ""}
                     onChange={(e) => save({ rsvp_deadline: e.target.value || null })}
-                    className="rounded-lg border border-line bg-background px-3 py-1.5 text-sm outline-none focus:border-clay-ink"
+                    className="rounded-lg border border-input bg-background px-3 py-1.5 text-sm outline-none focus:border-clay-ink"
                   />
                   {s.rsvp_deadline && (
                     <button onClick={() => save({ rsvp_deadline: null })} className="text-xs text-muted-foreground underline">
@@ -280,7 +280,7 @@ export function RsvpLinkCard({
                   onBlur={(e) => {
                     if (e.target.value !== s.rsvp_message) void save({ rsvp_message: e.target.value });
                   }}
-                  className="mt-1 w-full rounded-lg border border-line bg-background px-3 py-2 text-sm outline-none focus:border-clay-ink"
+                  className="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm outline-none focus:border-clay-ink"
                 />
               </label>
             </div>
