@@ -370,7 +370,7 @@ function RsvpPage() {
                                     { name: "", coming: true, is_child: o.child, allergies: [], planned: false },
                                   ])
                                 }
-                                className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-background px-3 py-2.5 text-sm ring-1 ring-line hover:ring-clay-ink"
+                                className={buttonVariants({ variant: "outline" })}
                               >
                                 <Plus className="size-4" /> {o.emoji} {o.label}
                               </button>

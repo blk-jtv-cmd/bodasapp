@@ -618,7 +618,7 @@ function TaskSheet({
         </div>
 
         <div className="mt-6 flex justify-end gap-3">
-          <button onClick={onClose} className="rounded-full border border-line px-5 py-2 text-sm">
+          <button onClick={onClose} className={buttonVariants({ variant: "outline" })}>
             {tr("Cancelar")}
           </button>
           <button

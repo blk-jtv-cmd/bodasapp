@@ -193,7 +193,7 @@ export function RsvpLinkCard({
               href={`https://wa.me/?text=${encodeURIComponent(`${invite} ${url}`)}`}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-background px-4 py-2 text-xs ring-1 ring-line hover:ring-clay-ink"
+              className={buttonVariants({ variant: "outline", size: "sm" })}
             >
               <MessageCircle className="size-3.5" /> WhatsApp
             </a>
@@ -201,7 +201,7 @@ export function RsvpLinkCard({
               href={url}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-background px-4 py-2 text-xs ring-1 ring-line hover:ring-clay-ink"
+              className={buttonVariants({ variant: "outline", size: "sm" })}
             >
               <ExternalLink className="size-3.5" /> {t("Verlo como invitado")}
             </a>

@@ -97,7 +97,7 @@ export function Menu({
           key={m}
           type="button"
           onClick={() => create(m)}
-          className="inline-flex items-center gap-1.5 rounded-full bg-panel px-3.5 py-2 text-sm ring-1 ring-line transition-colors hover:ring-clay-ink"
+          className={buttonVariants({ variant: "outline" })}
         >
           <Plus className="size-3.5 text-clay-ink" />
           <span aria-hidden>{MOMENT_ICON[m]}</span> {tr(m)}

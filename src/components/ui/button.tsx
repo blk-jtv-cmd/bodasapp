@@ -12,7 +12,8 @@ const buttonVariants = cva(
         // Botón principal de la marca: rosa pastel que se intensifica al pasar el ratón
         default: "bg-clay text-foreground hover:bg-clay-ink hover:text-primary-foreground",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline: "bg-transparent text-foreground ring-1 ring-line hover:ring-clay-ink",
+        // Botón secundario: fondo crema y borde fino que se vuelve rosa al pasar el ratón
+        outline: "bg-panel text-foreground ring-1 ring-line hover:ring-clay-ink",
         secondary: "bg-clay-soft text-foreground hover:bg-clay",
         ghost: "text-muted-foreground hover:bg-clay-soft hover:text-foreground",
         link: "rounded-none text-clay-ink underline-offset-4 hover:underline",

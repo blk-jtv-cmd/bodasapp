@@ -114,7 +114,7 @@ function GiftReadyPage() {
               </a>
               <button
                 onClick={() => downloadGiftCard(gift, t)}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-background px-5 py-3 text-sm ring-1 ring-line hover:ring-clay-ink"
+                className={buttonVariants({ variant: "outline" })}
               >
                 <Download className="size-4" /> {t("Descargar imagen")}
               </button>
@@ -127,7 +127,7 @@ function GiftReadyPage() {
                     toast(url, { duration: 20000 });
                   }
                 }}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-background px-5 py-3 text-sm ring-1 ring-line hover:ring-clay-ink"
+                className={buttonVariants({ variant: "outline" })}
               >
                 <Copy className="size-4" /> {t("Copiar enlace")}
               </button>
@@ -135,7 +135,7 @@ function GiftReadyPage() {
                 href={url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-background px-5 py-3 text-sm ring-1 ring-line hover:ring-clay-ink"
+                className={buttonVariants({ variant: "outline" })}
               >
                 <ExternalLink className="size-4" /> {t("Verlo como lo verá")}
               </a>
