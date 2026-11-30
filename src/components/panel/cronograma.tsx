@@ -303,7 +303,7 @@ export function Cronograma({
             </button>
             <button
               onClick={() => setSheet("new")}
-              className="inline-flex items-center gap-2 rounded-full bg-background px-5 py-2.5 text-sm ring-1 ring-line hover:ring-clay-ink"
+              className={buttonVariants({ variant: "outline" })}
             >
               <Plus className="size-4" /> {tr("Empezar de cero")}
             </button>

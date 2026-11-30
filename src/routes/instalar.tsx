@@ -140,7 +140,7 @@ function InstallPage() {
                     await prompt.prompt();
                     setPrompt(null);
                   }}
-                  className="mt-6 rounded-full border border-line px-5 py-2 text-sm hover:border-clay-ink"
+                  className={cn(buttonVariants({ variant: "outline" }), "mt-6")}
                 >
                   {tr("O instaladla también en este ordenador")}
                 </button>

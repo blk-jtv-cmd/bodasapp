@@ -1069,7 +1069,7 @@ function Resumen({
         </div>
         <button
           onClick={() => onGo(tip.go)}
-          className="w-full rounded-full bg-background px-4 py-2 text-xs font-medium ring-1 ring-clay/40 hover:ring-clay-ink sm:w-auto"
+          className={cn(buttonVariants({ variant: "outline", size: "sm" }), "w-full sm:w-auto")}
         >
           {tip.cta} →
         </button>
@@ -1687,7 +1687,7 @@ function Invitados({
             className={`${inputClass} w-full`}
           />
           <div className="mt-2 flex justify-end gap-3">
-            <button onClick={() => setBulkOpen(false)} className="rounded-full border border-line px-4 py-1.5 text-sm">
+            <button onClick={() => setBulkOpen(false)} className={buttonVariants({ variant: "outline" })}>
               {tr("Cancelar")}
             </button>
             <button
@@ -1711,14 +1711,14 @@ function Invitados({
           />
           <button
             onClick={() => setBulkOpen((o) => !o)}
-            className="rounded-full bg-panel px-4 py-2 text-xs ring-1 ring-line hover:ring-clay-ink"
+            className={buttonVariants({ variant: "outline", size: "sm" })}
           >
             {tr("Añadir varios")}
           </button>
           <button
             onClick={exportExcel}
             disabled={!guests.length}
-            className="rounded-full bg-panel px-4 py-2 text-xs ring-1 ring-line hover:ring-clay-ink disabled:opacity-50"
+            className={buttonVariants({ variant: "outline", size: "sm" })}
           >
             {tr("Exportar a Excel")}
           </button>
@@ -2236,7 +2236,7 @@ function Proveedores({
           placeholder={tr("Nueva categoría")}
           className={`${inputClass} min-w-[220px]`}
         />
-        <button className="rounded-full border border-line px-5 py-2 text-sm font-medium hover:border-clay">
+        <button className={buttonVariants({ variant: "outline" })}>
           {tr("Añadir categoría")}
         </button>
       </form>
@@ -2288,7 +2288,7 @@ function Proveedores({
                   <button
                     type="button"
                     onClick={() => setEditing(null)}
-                    className="rounded-full border border-line px-5 py-2 text-sm font-medium hover:border-clay"
+                    className={buttonVariants({ variant: "outline" })}
                   >
                     {tr("Cancelar")}
                   </button>
@@ -2714,7 +2714,7 @@ function Ajustes({
           <p className="mt-1 text-sm text-muted-foreground">
             {tr("Descargad una copia de todo lo que habéis guardado: tareas, presupuesto, invitados, mesas, proveedores…")}
           </p>
-          <button onClick={exportData} className="mt-3 rounded-full border border-line px-5 py-2 text-sm hover:border-clay-ink">
+          <button onClick={exportData} className={cn(buttonVariants({ variant: "outline" }), "mt-3")}>
             {tr("Descargar mis datos")}
           </button>
 
