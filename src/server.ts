@@ -63,8 +63,29 @@ function withSecurityHeaders(response: Response): Response {
   return secured;
 }
 
+// Quien entra por http:// (un enlace antiguo, la bio de Instagram, escribirlo a mano) pasa a https://.
+// Sin esto la página se abre sin cifrar y Safari/Instagram muestran «Este sitio web no usa una conexión segura».
+const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
+
+function httpsRedirect(request: Request): Response | null {
+  const url = new URL(request.url);
+  const forwardedProto = request.headers.get("x-forwarded-proto");
+  const isHttp = url.protocol === "http:" || forwardedProto === "http";
+  if (!isHttp || LOCAL_HOSTS.has(url.hostname)) return null;
+  url.protocol = "https:";
+  return new Response(null, {
+    status: 301,
+    headers: {
+      Location: url.toString(),
+      "Strict-Transport-Security": "max-age=31536000",
+    },
+  });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const redirect = httpsRedirect(request);
+    if (redirect) return redirect;
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
